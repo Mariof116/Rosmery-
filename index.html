@@ -674,24 +674,32 @@
     renderShelf();
 
     // Audio: melodía por defecto (Web Audio API) + archivo/URL personalizada
+   const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
+    const FIXED_TRACK_TITLE = 'Bruno Mars - Just The Way You Are';
+
     let audioCtx = null;
     let isPlaying = false;
     let noteTimer = null;
     let customObjectUrl = null;
-    let useCustomAudio = false;
-    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
-    let step = 0;
+    let useCustomAudio = true;
 
     const customAudio = document.getElementById('customAudio');
     const playBtn = document.getElementById('playBtn');
     const audioStatus = document.getElementById('audioStatus');
     const audioTrackName = document.getElementById('audioTrackName');
 
-    function stopSynth() {
-      isPlaying = false;
-      clearTimeout(noteTimer);
+    function initFixedTrack() {
+      customAudio.src = FIXED_TRACK_SRC;
+      audioTrackName.textContent = FIXED_TRACK_TITLE;
+      audioStatus.textContent = 'Lista para reproducir (o sube otra)';
     }
+    initFixedTrack();
 
+   function stopSynth() {
+  isPlaying = false;
+  clearTimeout(noteTimer);
+}
+    
     function playSoftNote() {
       if (!isPlaying || !audioCtx || useCustomAudio) return;
       const osc = audioCtx.createOscillator();
