@@ -26,7 +26,7 @@
       color: var(--text);
       line-height: 1.65;
       transition: background-color 0.45s ease, color 0.45s ease;
-      padding-bottom: 8.5rem;
+      padding-bottom: 11rem;
       position: relative;
       overflow-x: hidden;
     }
@@ -483,43 +483,75 @@
       50% { height: 16px; }
     }
 
-    /* Rosmery caminando de derecha a izquierda y viceversa */
+    /* Rosmery en el fondo, caminando de lado a lado sin recortes */
     .walker-track {
       position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 132px;
+      inset: auto 0 0 0;
+      height: auto;
       pointer-events: none;
-      z-index: 50;
-      overflow: hidden;
+      z-index: 1;
+      overflow: visible;
+    }
+    .rosmery-stage {
+      position: absolute;
+      bottom: 8px;
+      left: 0;
+      width: clamp(140px, 14vw, 200px);
+      animation: patrolX 22s linear infinite;
+      will-change: transform;
     }
     .rosmery-walker {
-      position: absolute;
-      bottom: 4px;
-      width: 108px;
+      display: block;
+      width: 100%;
       height: auto;
+      object-fit: contain;
+      opacity: 0.72;
       mix-blend-mode: multiply;
-      animation: walkAcross 18s linear infinite, walkBob 0.55s ease-in-out infinite alternate;
-      will-change: transform, left;
+      transform-origin: 50% 95%;
+      animation: strideStep 0.65s ease-in-out infinite alternate;
+      will-change: transform;
     }
     body[data-theme="noche"] .rosmery-walker {
       mix-blend-mode: normal;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      opacity: 0.78;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
     }
-    @keyframes walkAcross {
-      0%   { left: -120px; transform: scaleX(1); }
-      48%  { left: calc(100vw + 10px); transform: scaleX(1); }
-      50%  { left: calc(100vw + 10px); transform: scaleX(-1); }
-      98%  { left: -120px; transform: scaleX(-1); }
-      100% { left: -120px; transform: scaleX(1); }
+    @keyframes patrolX {
+      0% {
+        transform: translateX(-18vw) scaleX(1);
+      }
+      46% {
+        transform: translateX(calc(100vw - 105%)) scaleX(1);
+      }
+      50% {
+        transform: translateX(calc(100vw - 105%)) scaleX(-1);
+      }
+      96% {
+        transform: translateX(-18vw) scaleX(-1);
+      }
+      100% {
+        transform: translateX(-18vw) scaleX(1);
+      }
     }
-    @keyframes walkBob {
-      from { margin-bottom: 0px; }
-      to   { margin-bottom: 5px; }
+    @keyframes strideStep {
+      0% {
+        transform: translateY(0px) rotate(-1.8deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(0deg);
+      }
+      100% {
+        transform: translateY(0px) rotate(1.8deg);
+      }
     }
     @media (max-width: 600px) {
-      .rosmery-walker { width: 86px; }
+      .rosmery-stage {
+        width: 96px;
+        bottom: 6px;
+      }
+      .rosmery-walker {
+        opacity: 0.92;
+      }
     }
   </style>
 </head>
@@ -671,7 +703,9 @@
 
   <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
   <div class="walker-track" aria-hidden="true">
-    <img src="./rosmery.png" alt="Rosmery" class="rosmery-walker" />
+    <div class="rosmery-stage">
+      <img src="./rosmery.png" alt="Rosmery" class="rosmery-walker" />
+    </div>
   </div>
 
   <script>
@@ -972,7 +1006,6 @@
     document.getElementById('sendCoffeeBtn').addEventListener('click', async () => {
       const d = document.getElementById('coffeeDate').value;
       const t = document.getElementById('coffeeTime').value;
-      const n = document.getElementById('coffeeNote').value.trim();
       if (!d || !t) {
         showStatus('Elige primero la fecha y la hora para enviar la cita.');
         return;
