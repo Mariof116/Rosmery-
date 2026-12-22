@@ -18,7 +18,7 @@
       --border: #e6ddd5;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -26,7 +26,9 @@
       color: var(--text);
       line-height: 1.65;
       transition: background-color 0.45s ease, color 0.45s ease;
-      padding-bottom: 5rem;
+      padding-bottom: 8.5rem;
+      position: relative;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
@@ -48,6 +50,9 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
+    body[data-theme="noche"] nav {
+      background: rgba(40, 37, 34, 0.88);
+    }
     nav a {
       text-decoration: none;
       color: var(--muted);
@@ -59,12 +64,25 @@
       max-width: 760px;
       margin: 0 auto;
       padding: 0 1.25rem;
+      position: relative;
+      z-index: 2;
     }
 
     /* Portada */
     header {
       text-align: center;
       padding: 4.5rem 1rem 3rem;
+    }
+    header > * {
+      animation: heroReveal 0.7s ease both;
+    }
+    header > *:nth-child(2) { animation-delay: 0.08s; }
+    header > *:nth-child(3) { animation-delay: 0.16s; }
+    header > *:nth-child(4) { animation-delay: 0.24s; }
+    header > *:nth-child(5) { animation-delay: 0.32s; }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
     .eyebrow {
       font-size: 0.75rem;
@@ -132,6 +150,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
     }
     .audio-top {
       display: flex;
@@ -416,6 +435,92 @@
       font-size: 0.78rem;
       color: var(--muted);
     }
+
+    /* Partículas literarias suaves */
+    .bg-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.25; }
+      85% { opacity: 0.2; }
+      100% { transform: translateY(-105vh) translateX(25px); opacity: 0; }
+    }
+
+    /* Ecualizador junto al nombre de la canción */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent);
+      transition: height 0.2s ease;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    /* Rosmery caminando de derecha a izquierda y viceversa */
+    .walker-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 132px;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+    .rosmery-walker {
+      position: absolute;
+      bottom: 4px;
+      width: 108px;
+      height: auto;
+      mix-blend-mode: multiply;
+      animation: walkAcross 18s linear infinite, walkBob 0.55s ease-in-out infinite alternate;
+      will-change: transform, left;
+    }
+    body[data-theme="noche"] .rosmery-walker {
+      mix-blend-mode: normal;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+    }
+    @keyframes walkAcross {
+      0%   { left: -120px; transform: scaleX(1); }
+      48%  { left: calc(100vw + 10px); transform: scaleX(1); }
+      50%  { left: calc(100vw + 10px); transform: scaleX(-1); }
+      98%  { left: -120px; transform: scaleX(-1); }
+      100% { left: -120px; transform: scaleX(1); }
+    }
+    @keyframes walkBob {
+      from { margin-bottom: 0px; }
+      to   { margin-bottom: 5px; }
+    }
+    @media (max-width: 600px) {
+      .rosmery-walker { width: 86px; }
+    }
   </style>
 </head>
 <body>
@@ -448,12 +553,12 @@
       <div class="audio-card">
         <div class="audio-top">
           <div class="audio-info">
-            <div class="audio-title" id="audioTrackName">Música de fondo suave</div>
-            <div class="audio-sub" id="audioStatus">Melodía instrumental tranquila (o sube la tuya)</div>
+            <div class="audio-title" id="audioTrackName">Bruno Mars - Just The Way You Are</div>
+            <div class="audio-sub" id="audioStatus">Lista para reproducir (o sube otra)</div>
           </div>
           <div style="display:flex; gap:0.45rem;">
             <button class="btn" id="playBtn" type="button">Escuchar</button>
-            <button class="btn btn-outline btn-sm" id="resetAudioBtn" type="button" title="Volver a la melodía por defecto">Por defecto</button>
+            <button class="btn btn-outline btn-sm" id="resetAudioBtn" type="button" title="Volver a Bruno Mars">Por defecto</button>
           </div>
         </div>
 
@@ -564,6 +669,11 @@
     </footer>
   </div>
 
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+  <div class="walker-track" aria-hidden="true">
+    <img src="./rosmery.png" alt="Rosmery" class="rosmery-walker" />
+  </div>
+
   <script>
     const themes = {
       terracota: { bg: '#fdfaf6', surface: '#ffffff', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
@@ -578,7 +688,9 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
         btn.classList.add('active');
-        const t = themes[btn.dataset.theme];
+        const name = btn.dataset.theme;
+        document.body.dataset.theme = name;
+        const t = themes[name];
         const r = document.documentElement.style;
         r.setProperty('--bg', t.bg);
         r.setProperty('--surface', t.surface);
@@ -673,8 +785,8 @@
     renderReader();
     renderShelf();
 
-    // Audio: melodía por defecto (Web Audio API) + archivo/URL personalizada
-   const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
+    // Audio fijo: Bruno Mars - Just The Way You Are (con respaldo de archivo/URL)
+    const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
     const FIXED_TRACK_TITLE = 'Bruno Mars - Just The Way You Are';
 
     let audioCtx = null;
@@ -682,6 +794,8 @@
     let noteTimer = null;
     let customObjectUrl = null;
     let useCustomAudio = true;
+    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
+    let step = 0;
 
     const customAudio = document.getElementById('customAudio');
     const playBtn = document.getElementById('playBtn');
@@ -695,11 +809,11 @@
     }
     initFixedTrack();
 
-   function stopSynth() {
-  isPlaying = false;
-  clearTimeout(noteTimer);
-}
-    
+    function stopSynth() {
+      isPlaying = false;
+      clearTimeout(noteTimer);
+    }
+
     function playSoftNote() {
       if (!isPlaying || !audioCtx || useCustomAudio) return;
       const osc = audioCtx.createOscillator();
@@ -782,16 +896,15 @@
 
     document.getElementById('resetAudioBtn').addEventListener('click', () => {
       customAudio.pause();
-      customAudio.removeAttribute('src');
       if (customObjectUrl) {
         URL.revokeObjectURL(customObjectUrl);
         customObjectUrl = null;
       }
-      useCustomAudio = false;
       stopSynth();
+      useCustomAudio = true;
+      isPlaying = false;
       playBtn.textContent = 'Escuchar';
-      audioTrackName.textContent = 'Música de fondo suave';
-      audioStatus.textContent = 'Melodía instrumental tranquila (o sube la tuya)';
+      initFixedTrack();
     });
 
     // Vale de café
@@ -804,10 +917,7 @@
       const d = document.getElementById('coffeeDate').value;
       const t = document.getElementById('coffeeTime').value;
       const n = document.getElementById('coffeeNote').value.trim();
-      return `Invitación de café con Rosmery
-Fecha: ${d || 'por definir'}
-Hora: ${t || 'por definir'}${n ? `
-Nota/Lugar: ${n}` : ''}`;
+      return `Invitación de café con Rosmery\nFecha: ${d || 'por definir'}\nHora: ${t || 'por definir'}${n ? `\nNota/Lugar: ${n}` : ''}`;
     }
 
     function showStatus(msg) {
@@ -867,34 +977,32 @@ Nota/Lugar: ${n}` : ''}`;
         showStatus('Elige primero la fecha y la hora para enviar la cita.');
         return;
       }
-      showStatus('Enviando invitación a Mario...');
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 6000);
+      const text = getCoffeeSummary();
+      const sendBtn = document.getElementById('sendCoffeeBtn');
+      sendBtn.disabled = true;
+      const timer = setTimeout(() => {
+        showStatus('Listo para enviar: copia el resumen o descarga el .ics y mándaselo a Mario.');
+        sendBtn.disabled = false;
+      }, 6000);
+
       try {
-        const res = await fetch('https://formsubmit.co/ajax/Mariofernan140@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            _subject: 'Cita de café confirmada - Rosmery',
-            fecha: d,
-            hora: t,
-            nota: n || 'Sin nota adicional'
-          })
-        });
-        clearTimeout(timer);
-        if (res.ok) {
-          showStatus('Listo: invitación enviada al correo de Mario.');
+        if (navigator.share) {
+          await navigator.share({ title: 'Café con Mario', text });
+          clearTimeout(timer);
+          showStatus('Invitación compartida.');
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          clearTimeout(timer);
+          showStatus('Resumen copiado al portapapeles para pegarlo en tu chat con Mario.');
         } else {
-          throw new Error('blocked');
+          clearTimeout(timer);
+          showStatus(text);
         }
-      } catch (err) {
+      } catch (_) {
         clearTimeout(timer);
-        const summary = getCoffeeSummary();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(summary).catch(() => {});
-        }
-        showStatus('No hubo respuesta del correo a tiempo, pero el resumen ya quedó copiado para que se lo envíes a Mario.');
+        showStatus('No se abrió el menú de compartir; usa "Copiar resumen" o ".ics".');
+      } finally {
+        sendBtn.disabled = false;
       }
     });
 
@@ -902,9 +1010,41 @@ Nota/Lugar: ${n}` : ''}`;
     document.getElementById('toggleLetterBtn').addEventListener('click', () => {
       const body = document.getElementById('letterBody');
       const btn = document.getElementById('toggleLetterBtn');
-      const isOpen = body.classList.toggle('open');
-      btn.textContent = isOpen ? 'Cerrar epílogo' : 'Abrir epílogo';
+      const open = body.classList.toggle('open');
+      btn.textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
     });
+
+    // Partículas flotantes suaves
+    const particlesBox = document.getElementById('bgParticles');
+    if (particlesBox) {
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle';
+        const size = Math.random() * 5 + 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.left = `${Math.random() * 100}%`;
+        p.style.animationDuration = `${Math.random() * 12 + 12}s`;
+        p.style.animationDelay = `${Math.random() * 10}s`;
+        particlesBox.appendChild(p);
+      }
+    }
+
+    // Ecualizador automático vinculado a customAudio
+    const trackNameEl = document.getElementById('audioTrackName');
+    if (trackNameEl && !document.getElementById('eqBars')) {
+      const eq = document.createElement('span');
+      eq.id = 'eqBars';
+      eq.className = 'eq-bars';
+      eq.innerHTML = '<span></span><span></span><span></span>';
+      trackNameEl.appendChild(eq);
+
+      if (customAudio) {
+        customAudio.addEventListener('play', () => eq.classList.add('playing'));
+        customAudio.addEventListener('pause', () => eq.classList.remove('playing'));
+        customAudio.addEventListener('ended', () => eq.classList.remove('playing'));
+      }
+    }
   </script>
 </body>
 </html>
