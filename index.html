@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Para Rosmery</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root { --bg:#f8f5fc; --card:#fff; --ink:#292233; --soft:#695c7a; --lila:#8c6bb1; --tint:#ede5f5; --line:#ddd2ea; }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -32,9 +32,34 @@
     .hide { display:none; }
     .fields { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:1rem 0; }
     input { width:100%; padding:.6rem .8rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); margin-top:.3rem; }
+
     .bg-walk { position:fixed; bottom:0; left:0; width:100%; pointer-events:none; z-index:1; overflow:hidden; }
-    .bg-walk video { width:clamp(190px,22vw,300px); opacity:.8; animation:paseo 24s linear infinite; }
-    @keyframes paseo { 0%{transform:translateX(-25vw) scaleX(1)} 48%{transform:translateX(100vw) scaleX(1)} 50%{transform:translateX(100vw) scaleX(-1)} 98%{transform:translateX(-25vw) scaleX(-1)} 100%{transform:translateX(-25vw) scaleX(1)} }
+    .bg-walk video,
+    .bg-walk img {
+      display:block;
+      width:clamp(190px,22vw,300px);
+      background:transparent;
+      opacity:.85;
+      animation:paseo 24s linear infinite;
+      mix-blend-mode:normal;
+    }
+    /* Activo para disimular el fondo negro mientras no haya alfa real */
+    .bg-walk.blend-black video {
+      mix-blend-mode:screen;
+      filter:contrast(1.22) brightness(1.04);
+    }
+    /* Usa esta clase cuando tu .webm tenga transparencia real */
+    .bg-walk.alpha-ready video {
+      mix-blend-mode:normal;
+      filter:none;
+    }
+    @keyframes paseo {
+      0%{transform:translateX(-25vw) scaleX(1)}
+      48%{transform:translateX(100vw) scaleX(1)}
+      50%{transform:translateX(100vw) scaleX(-1)}
+      98%{transform:translateX(-25vw) scaleX(-1)}
+      100%{transform:translateX(-25vw) scaleX(1)}
+    }
   </style>
 </head>
 <body>
@@ -108,8 +133,10 @@
     </section>
   </div>
 
-  <div class="bg-walk" aria-hidden="true">
-    <video autoplay loop muted playsinline><source src="./rosmery-caminando.webm" type="video/webm"></video>
+  <div class="bg-walk blend-black" id="bgWalk" aria-hidden="true">
+    <video id="walkVideo" autoplay loop muted playsinline>
+      <source src="./rosmery-caminando.webm" type="video/webm">
+    </video>
   </div>
 
   <script>
@@ -160,6 +187,13 @@
       const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${d}T${t}\nSUMMARY:Café con Mario\nEND:VEVENT\nEND:VCALENDAR`;
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'cafe-rosmery.ics'; a.click();
     };
+
+    const walkVid = document.getElementById('walkVideo');
+    const bgWalk = document.getElementById('bgWalk');
+    walkVid?.addEventListener('error', () => {
+      bgWalk.classList.remove('blend-black');
+      bgWalk.innerHTML = '<img src="./rosmery.png" alt="">';
+    });
   </script>
 </body>
 </html>
