@@ -9,13 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fdfaf6;
+      --bg: #f8f5fc;
       --surface: #ffffff;
-      --text: #2c2825;
-      --muted: #6e655e;
-      --accent: #b07d62;
-      --accent-soft: #f2e8e2;
-      --border: #e6ddd5;
+      --text: #292233;
+      --muted: #695c7a;
+      --accent: #8c6bb1;
+      --accent-soft: #ede5f5;
+      --border: #ddd2ea;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -25,7 +25,6 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      transition: background-color 0.45s ease, color 0.45s ease;
       padding-bottom: 11rem;
       position: relative;
       overflow-x: hidden;
@@ -38,7 +37,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(248, 245, 252, 0.88);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 1rem;
@@ -49,9 +48,6 @@
       font-size: 0.78rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-    }
-    body[data-theme="noche"] nav {
-      background: rgba(40, 37, 34, 0.88);
     }
     nav a {
       text-decoration: none;
@@ -78,8 +74,6 @@
     }
     header > *:nth-child(2) { animation-delay: 0.08s; }
     header > *:nth-child(3) { animation-delay: 0.16s; }
-    header > *:nth-child(4) { animation-delay: 0.24s; }
-    header > *:nth-child(5) { animation-delay: 0.32s; }
     @keyframes heroReveal {
       from { opacity: 0; transform: translateY(12px); }
       to { opacity: 1; transform: translateY(0); }
@@ -104,44 +98,9 @@
       margin: 0 auto 2rem;
     }
 
-    /* Selector de color */
-    .palette-picker {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.65rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 0.9rem 1.25rem;
-      border-radius: 999px;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
-    }
-    .palette-label {
-      font-size: 0.75rem;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
-    .swatches {
-      display: flex;
-      gap: 0.6rem;
-    }
-    .swatch {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-    .swatch:hover { transform: scale(1.12); }
-    .swatch.active {
-      border-color: var(--text);
-      transform: scale(1.15);
-    }
-
     /* Reproductor de música */
     .audio-card {
-      margin: 2rem auto 0;
+      margin: 1.5rem auto 0;
       max-width: 480px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -150,7 +109,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.8rem;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      box-shadow: 0 10px 30px rgba(74, 48, 102, 0.05);
     }
     .audio-top {
       display: flex;
@@ -279,7 +238,7 @@
     }
     .book-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      box-shadow: 0 8px 18px rgba(74, 48, 102, 0.08);
     }
     .book-card.selected { background: var(--accent-soft); }
     .book-num {
@@ -309,7 +268,7 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 2rem 1.75rem;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 28px rgba(74, 48, 102, 0.05);
     }
     .reader-quote {
       font-family: 'Cormorant Garamond', Georgia, serif;
@@ -357,7 +316,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.75rem;
-      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      box-shadow: 0 10px 28px rgba(74, 48, 102, 0.05);
       animation: fadeIn 0.35s ease;
     }
     .coupon-reveal.open { display: block; }
@@ -483,7 +442,7 @@
       50% { height: 16px; }
     }
 
-    /* Rosmery en el fondo, caminando de lado a lado sin recortes */
+    /* Rosmery en el fondo (3D GLB si existe, o 2.5D caminando sin recortes) */
     .walker-track {
       position: fixed;
       inset: auto 0 0 0;
@@ -500,6 +459,14 @@
       animation: patrolX 22s linear infinite;
       will-change: transform;
     }
+    .rosmery-canvas {
+      display: none;
+      width: 100%;
+      height: clamp(175px, 20vw, 245px);
+    }
+    .rosmery-canvas.ready {
+      display: block;
+    }
     .rosmery-walker {
       display: block;
       width: 100%;
@@ -511,47 +478,25 @@
       animation: strideStep 0.65s ease-in-out infinite alternate;
       will-change: transform;
     }
-    body[data-theme="noche"] .rosmery-walker {
-      mix-blend-mode: normal;
-      opacity: 0.78;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+    .rosmery-walker.hidden {
+      display: none;
     }
     @keyframes patrolX {
-      0% {
-        transform: translateX(-18vw) scaleX(1);
-      }
-      46% {
-        transform: translateX(calc(100vw - 105%)) scaleX(1);
-      }
-      50% {
-        transform: translateX(calc(100vw - 105%)) scaleX(-1);
-      }
-      96% {
-        transform: translateX(-18vw) scaleX(-1);
-      }
-      100% {
-        transform: translateX(-18vw) scaleX(1);
-      }
+      0% { transform: translateX(-18vw) scaleX(1); }
+      46% { transform: translateX(calc(100vw - 105%)) scaleX(1); }
+      50% { transform: translateX(calc(100vw - 105%)) scaleX(-1); }
+      96% { transform: translateX(-18vw) scaleX(-1); }
+      100% { transform: translateX(-18vw) scaleX(1); }
     }
     @keyframes strideStep {
-      0% {
-        transform: translateY(0px) rotate(-1.8deg);
-      }
-      50% {
-        transform: translateY(-7px) rotate(0deg);
-      }
-      100% {
-        transform: translateY(0px) rotate(1.8deg);
-      }
+      0% { transform: translateY(0px) rotate(-1.8deg); }
+      50% { transform: translateY(-7px) rotate(0deg); }
+      100% { transform: translateY(0px) rotate(1.8deg); }
     }
     @media (max-width: 600px) {
-      .rosmery-stage {
-        width: 96px;
-        bottom: 6px;
-      }
-      .rosmery-walker {
-        opacity: 0.92;
-      }
+      .rosmery-stage { width: 96px; bottom: 6px; }
+      .rosmery-canvas { height: 125px; }
+      .rosmery-walker { opacity: 0.92; }
     }
   </style>
 </head>
@@ -568,19 +513,7 @@
     <header id="inicio">
       <div class="eyebrow">Edición especial · Desde el 15 de noviembre</div>
       <h1>Para Rosmery</h1>
-      <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
-
-      <div class="palette-picker">
-        <span class="palette-label">Como aún no sé cuál es tu color favorito, elige el de esta página:</span>
-        <div class="swatches" id="swatches">
-          <button class="swatch active" data-theme="terracota" style="background:#b07d62" title="Terracota cálido"></button>
-          <button class="swatch" data-theme="salvia" style="background:#6d8471" title="Verde salvia"></button>
-          <button class="swatch" data-theme="lavanda" style="background:#7d6b91" title="Lavanda suave"></button>
-          <button class="swatch" data-theme="rosa" style="background:#b57380" title="Rosa antiguo"></button>
-          <button class="swatch" data-theme="azul" style="background:#5b748c" title="Azul lectura"></button>
-          <button class="swatch" data-theme="noche" style="background:#2b2826" title="Tinta nocturna"></button>
-        </div>
-      </div>
+      <p class="subtitle">Un pequeño libro digital en tono lila para leer sin prisa, con un par de frases y un café pendiente.</p>
 
       <div class="audio-card">
         <div class="audio-top">
@@ -689,7 +622,7 @@
           <p>Rosmery,</p>
           <p>Desde que te conocí el 15 de noviembre me ha gustado mucho lo fácil y natural que se siente conversar contigo. Entre bromas de ser <em>twins</em> y charlas a deshora, terminaste siendo una de las partes más bonitas de estos días.</p>
           <p>Hay personas que pasan por tu rutina sin dejar huella y otras que, sin proponérselo, cambian el tono de la semana. Contigo ha sido fácil hablar de cualquier cosa: desde un detalle sin importancia hasta esas pausas en las que uno se queda pensando un poco más de la cuenta.</p>
-          <p>No hice esta página para presionar nada ni para sonar intenso; la hice porque me nació tener un detalle tranquilo, diferente y que fuera muy tuyo —un rincón donde pudieras elegir color, detenerte en una frase y leer a tu propio ritmo.</p>
+          <p>No hice esta página para presionar nada ni para sonar intenso; la hice porque me nació tener un detalle tranquilo, diferente y que fuera muy tuyo —un rincón lila donde pudieras detenerte en una frase y leer a tu propio ritmo.</p>
           <p>Si algún día te apetece cambiar la pantalla por una mesa cerca de la ventana, el café sigue pendiente sin fecha de vencimiento. Y si no, igual me alegra que hayas pasado por aquí.</p>
           <p style="font-style:italic; color:var(--muted);">— Mario</p>
         </div>
@@ -704,38 +637,12 @@
   <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
   <div class="walker-track" aria-hidden="true">
     <div class="rosmery-stage">
-      <img src="./rosmery.png" alt="Rosmery" class="rosmery-walker" />
+      <canvas id="rosmery3dCanvas" class="rosmery-canvas"></canvas>
+      <img src="./rosmery.png" alt="Rosmery" id="rosmery2dFallback" class="rosmery-walker" />
     </div>
   </div>
 
   <script>
-    const themes = {
-      terracota: { bg: '#fdfaf6', surface: '#ffffff', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
-      salvia:    { bg: '#f6faf7', surface: '#ffffff', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
-      lavanda:   { bg: '#faf8fc', surface: '#ffffff', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
-      rosa:      { bg: '#fcf7f8', surface: '#ffffff', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
-      azul:      { bg: '#f5f8fb', surface: '#ffffff', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
-      noche:     { bg: '#1e1c1a', surface: '#282522', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
-    };
-
-    document.querySelectorAll('.swatch').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
-        btn.classList.add('active');
-        const name = btn.dataset.theme;
-        document.body.dataset.theme = name;
-        const t = themes[name];
-        const r = document.documentElement.style;
-        r.setProperty('--bg', t.bg);
-        r.setProperty('--surface', t.surface);
-        r.setProperty('--text', t.text);
-        r.setProperty('--muted', t.muted);
-        r.setProperty('--accent', t.accent);
-        r.setProperty('--accent-soft', t.soft);
-        r.setProperty('--border', t.border);
-      });
-    });
-
     const books = [
       { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
       { id: 2, num: 'Tomo II', title: 'Twins', quote: '“Qué coincidencia tan curiosa encontrarse con alguien que entiende el mismo ritmo, los mismos códigos y hasta los mismos silencios.”', note: 'Nota al margen: A veces pensar parecido simplifica todo.' },
@@ -1078,6 +985,76 @@
         customAudio.addEventListener('ended', () => eq.classList.remove('playing'));
       }
     }
+  </script>
+
+  <script type="module">
+    const canvas = document.getElementById('rosmery3dCanvas');
+    const fallbackImg = document.getElementById('rosmery2dFallback');
+    const MODEL_URL = './rosmery.glb';
+
+    async function initOptional3D() {
+      try {
+        const head = await fetch(MODEL_URL, { method: 'HEAD' });
+        if (!head.ok) return;
+
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js');
+        const { GLTFLoader } = await import('https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/GLTFLoader.js');
+
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+        camera.position.set(0, 1.25, 3.6);
+
+        scene.add(new THREE.AmbientLight(0xf6efff, 1.4));
+        const dirLight = new THREE.DirectionalLight(0xffffff, 1.4);
+        dirLight.position.set(2, 4, 3);
+        scene.add(dirLight);
+
+        const loader = new GLTFLoader();
+        loader.load(MODEL_URL, (gltf) => {
+          const model = gltf.scene;
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const maxDim = Math.max(size.x, size.y, size.z) || 1;
+          model.scale.setScalar(2.1 / maxDim);
+          box.setFromObject(model);
+          model.position.y = -box.min.y - 0.9;
+          scene.add(model);
+
+          const mixer = gltf.animations?.length ? new THREE.AnimationMixer(model) : null;
+          if (mixer) mixer.clipAction(gltf.animations[0]).play();
+
+          canvas.classList.add('ready');
+          fallbackImg?.classList.add('hidden');
+
+          const resize = () => {
+            const w = canvas.clientWidth || 160;
+            const h = canvas.clientHeight || 200;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h, false);
+          };
+          resize();
+          window.addEventListener('resize', resize);
+
+          const clock = new THREE.Clock();
+          const tick = () => {
+            const dt = clock.getDelta();
+            if (mixer) mixer.update(dt);
+            model.rotation.y = Math.sin(clock.elapsedTime * 1.4) * 0.18;
+            renderer.render(scene, camera);
+            requestAnimationFrame(tick);
+          };
+          tick();
+        });
+      } catch (_) {
+        // Si no existe rosmery.glb o el navegador no soporta WebGL, se mantiene rosmery.png
+      }
+    }
+
+    initOptional3D();
   </script>
 </body>
 </html>
