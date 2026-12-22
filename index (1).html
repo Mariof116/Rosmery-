@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para Rosmery · Edición Especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdfaf6;
+      --surface: #ffffff;
+      --text: #2c2825;
+      --muted: #6e655e;
+      --accent: #b07d62;
+      --accent-soft: #f2e8e2;
+      --border: #e6ddd5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      padding-bottom: 5rem;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Navegación superior */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Portada */
+    header {
+      text-align: center;
+      padding: 4.5rem 1rem 3rem;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(2.6rem, 7vw, 4rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+    }
+    header p.subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 2rem;
+    }
+
+    /* Selector de color */
+    .palette-picker {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
+    }
+    .palette-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .swatches {
+      display: flex;
+      gap: 0.6rem;
+    }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.15);
+    }
+
+    /* Reproductor de música */
+    .audio-card {
+      margin: 2rem auto 0;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .audio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+    .audio-info { text-align: left; }
+    .audio-title { font-size: 0.88rem; font-weight: 500; }
+    .audio-sub { font-size: 0.75rem; color: var(--muted); }
+    .audio-custom {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .audio-custom input[type="url"] {
+      flex: 1 1 200px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 999px;
+    }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.05rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 0.42rem 0.82rem; font-size: 0.76rem; }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+
+    /* Secciones */
+    section {
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+    }
+    .chapter-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    section h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Filtros de estante */
+    .shelf-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .filter-group { display: flex; gap: 0.5rem; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Estante de 8 tomos */
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .shelf-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      text-align: left;
+      position: relative;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .book-card.selected { background: var(--accent-soft); }
+    .book-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .book-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 0.35rem;
+    }
+    .bookmark-dot {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--accent);
+    }
+
+    /* Página abierta */
+    .reader-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+    }
+    .reader-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      font-style: italic;
+      line-height: 1.45;
+      margin: 0.75rem 0 1rem;
+    }
+    .reader-note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 1.35rem;
+    }
+    .reader-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Vale de café */
+    .coupon-btn {
+      width: 100%;
+      background: var(--surface);
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .coupon-btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .coupon-reveal {
+      display: none;
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      animation: fadeIn 0.35s ease;
+    }
+    .coupon-reveal.open { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+    @media (min-width: 520px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status-msg.show {
+      display: block;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+    }
+
+    /* Epílogo */
+    .letter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+    }
+    .letter-body {
+      display: none;
+      text-align: left;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .letter-body.open { display: block; animation: fadeIn 0.4s ease; }
+    .letter-body p { margin-bottom: 1.05rem; }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#estante">Cap. I · Estante</a>
+    <a href="#cafe">Cap. II · Un café</a>
+    <a href="#epilogo">Epílogo</a>
+  </nav>
+
+  <div class="container">
+    <header id="inicio">
+      <div class="eyebrow">Edición especial · Desde el 15 de noviembre</div>
+      <h1>Para Rosmery</h1>
+      <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
+
+      <div class="palette-picker">
+        <span class="palette-label">Como aún no sé cuál es tu color favorito, elige el de esta página:</span>
+        <div class="swatches" id="swatches">
+          <button class="swatch active" data-theme="terracota" style="background:#b07d62" title="Terracota cálido"></button>
+          <button class="swatch" data-theme="salvia" style="background:#6d8471" title="Verde salvia"></button>
+          <button class="swatch" data-theme="lavanda" style="background:#7d6b91" title="Lavanda suave"></button>
+          <button class="swatch" data-theme="rosa" style="background:#b57380" title="Rosa antiguo"></button>
+          <button class="swatch" data-theme="azul" style="background:#5b748c" title="Azul lectura"></button>
+          <button class="swatch" data-theme="noche" style="background:#2b2826" title="Tinta nocturna"></button>
+        </div>
+      </div>
+
+      <div class="audio-card">
+        <div class="audio-top">
+          <div class="audio-info">
+            <div class="audio-title" id="audioTrackName">Música de fondo suave</div>
+            <div class="audio-sub" id="audioStatus">Melodía instrumental tranquila (o sube la tuya)</div>
+          </div>
+          <div style="display:flex; gap:0.45rem;">
+            <button class="btn" id="playBtn" type="button">Escuchar</button>
+            <button class="btn btn-outline btn-sm" id="resetAudioBtn" type="button" title="Volver a la melodía por defecto">Por defecto</button>
+          </div>
+        </div>
+
+        <audio id="customAudio" preload="metadata" loop style="display:none;"></audio>
+
+        <div class="audio-custom">
+          <label for="audioFileInput" class="btn btn-outline btn-sm" style="margin:0; cursor:pointer;">Subir MP3/audio</label>
+          <input type="file" id="audioFileInput" accept="audio/*" style="display:none;" />
+          <input type="url" id="audioUrlInput" placeholder="O pega un enlace directo a un .mp3 / .ogg..." />
+          <button class="btn btn-sm" id="applyAudioUrlBtn" type="button">Usar enlace</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Capítulo I: Estante de 8 tomos -->
+    <section id="estante">
+      <span class="chapter-tag">Capítulo I · Tiempo de lectura: 1 min</span>
+      <h2>El estante de frases</h2>
+      <p class="section-desc">Toca cualquier tomo para abrirlo. Si alguno te gusta más, guárdalo con el marcapáginas.</p>
+
+      <div class="shelf-controls">
+        <div class="filter-group">
+          <button class="chip active" id="filterAll" type="button">Todos (8)</button>
+          <button class="chip" id="filterSaved" type="button">Marcados (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="shelf-grid" id="shelfGrid"></div>
+
+      <div class="reader-box" id="readerBox">
+        <span class="chapter-tag" id="readerNum">Tomo I</span>
+        <h3 class="serif" id="readerTitle" style="font-size:1.5rem;">El 15 de noviembre</h3>
+        <div class="reader-quote" id="readerQuote"></div>
+        <div class="reader-note" id="readerNote"></div>
+        <div class="reader-actions">
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-outline" id="prevBookBtn" type="button">Anterior</button>
+            <button class="btn btn-outline" id="nextBookBtn" type="button">Siguiente</button>
+          </div>
+          <button class="btn" id="bookmarkBtn" type="button">Guardar marcapáginas</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capítulo II: Vale de café -->
+    <section id="cafe">
+      <span class="chapter-tag">Capítulo II · Pausa obligatoria</span>
+      <h2>Un café pendiente</h2>
+      <p class="section-desc">Porque las buenas conversaciones (y los buenos libros) siempre van mejor con una taza en la mano.</p>
+
+      <button class="coupon-btn" id="couponBtn" type="button">
+        <div class="eyebrow" style="margin-bottom:0.35rem;">Vale especial</div>
+        <div class="serif" style="font-size:1.8rem; font-weight:600; color:var(--text);">Cita para un café · válido solo por un día</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-top:0.35rem;">Toca aquí para canjear</div>
+      </button>
+
+      <div class="coupon-reveal" id="couponReveal">
+        <div class="eyebrow">Plot twist</div>
+        <h3 class="serif" style="font-size:1.7rem; margin-bottom:0.35rem;">Mentira, válido para las veces que desees.</h3>
+        <p style="font-size:0.93rem; color:var(--muted);">Tú dime fecha y hora y yo me encargo del café.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="coffeeDate">Fecha</label>
+            <input type="date" id="coffeeDate" />
+          </div>
+          <div>
+            <label for="coffeeTime">Hora</label>
+            <input type="time" id="coffeeTime" />
+          </div>
+        </div>
+        <div>
+          <label for="coffeeNote">¿Algún lugar favorito o antojo? (opcional)</label>
+          <input type="text" id="coffeeNote" placeholder="Ej. un café tranquilo para conversar..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="sendCoffeeBtn" type="button">Enviar a Mario</button>
+          <button class="btn btn-outline" id="downloadIcsBtn" type="button">Guardar en calendario (.ics)</button>
+          <button class="btn btn-outline" id="copySummaryBtn" type="button">Copiar resumen</button>
+        </div>
+
+        <div class="status-msg" id="coffeeStatus"></div>
+      </div>
+    </section>
+
+    <!-- Epílogo -->
+    <section id="epilogo">
+      <span class="chapter-tag">Epílogo</span>
+      <h2>Una nota antes de cerrar</h2>
+      <p class="section-desc">Sin prisas ni presiones, solo unas palabras sinceras.</p>
+
+      <div class="letter-card">
+        <button class="btn" id="toggleLetterBtn" type="button">Abrir epílogo</button>
+        <div class="letter-body" id="letterBody">
+          <p>Rosmery,</p>
+          <p>Desde que te conocí el 15 de noviembre me ha gustado mucho lo fácil y natural que se siente conversar contigo. Entre bromas de ser <em>twins</em> y charlas a deshora, terminaste siendo una de las partes más bonitas de estos días.</p>
+          <p>Hay personas que pasan por tu rutina sin dejar huella y otras que, sin proponérselo, cambian el tono de la semana. Contigo ha sido fácil hablar de cualquier cosa: desde un detalle sin importancia hasta esas pausas en las que uno se queda pensando un poco más de la cuenta.</p>
+          <p>No hice esta página para presionar nada ni para sonar intenso; la hice porque me nació tener un detalle tranquilo, diferente y que fuera muy tuyo —un rincón donde pudieras elegir color, detenerte en una frase y leer a tu propio ritmo.</p>
+          <p>Si algún día te apetece cambiar la pantalla por una mesa cerca de la ventana, el café sigue pendiente sin fecha de vencimiento. Y si no, igual me alegra que hayas pasado por aquí.</p>
+          <p style="font-style:italic; color:var(--muted);">— Mario</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Hecho con calma y café · Edición dedicada a Rosmery
+    </footer>
+  </div>
+
+  <script>
+    const themes = {
+      terracota: { bg: '#fdfaf6', surface: '#ffffff', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
+      salvia:    { bg: '#f6faf7', surface: '#ffffff', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
+      lavanda:   { bg: '#faf8fc', surface: '#ffffff', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
+      rosa:      { bg: '#fcf7f8', surface: '#ffffff', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
+      azul:      { bg: '#f5f8fb', surface: '#ffffff', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
+      noche:     { bg: '#1e1c1a', surface: '#282522', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
+    };
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const t = themes[btn.dataset.theme];
+        const r = document.documentElement.style;
+        r.setProperty('--bg', t.bg);
+        r.setProperty('--surface', t.surface);
+        r.setProperty('--text', t.text);
+        r.setProperty('--muted', t.muted);
+        r.setProperty('--accent', t.accent);
+        r.setProperty('--accent-soft', t.soft);
+        r.setProperty('--border', t.border);
+      });
+    });
+
+    const books = [
+      { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
+      { id: 2, num: 'Tomo II', title: 'Twins', quote: '“Qué coincidencia tan curiosa encontrarse con alguien que entiende el mismo ritmo, los mismos códigos y hasta los mismos silencios.”', note: 'Nota al margen: A veces pensar parecido simplifica todo.' },
+      { id: 3, num: 'Tomo III', title: 'Entre páginas', quote: '“Si fueras un libro, serías de esos que uno subraya con cuidado y deja con un marcapáginas para no perder el hilo.”', note: 'Nota al margen: Porque los buenos detalles siempre merecen releerse.' },
+      { id: 4, num: 'Tomo IV', title: 'Sin prisa', quote: '“Lo mejor de conocerte poco a poco es que nada se siente forzado: cada conversación fluye como una página que da gusto pasar.”', note: 'Nota al margen: Leer sin apuro también es una forma de disfrutar.' },
+      { id: 5, num: 'Tomo V', title: 'Aroma a café', quote: '“Algunas charlas merecen pantalla; otras, sin duda, merecen una mesa tranquila y dos tazas calientes.”', note: 'Nota al margen: Ver Capítulo II para más detalles.' },
+      { id: 6, num: 'Tomo VI', title: 'Pequeñas certezas', quote: '“No hace falta prometer grandes historias para saber que coincidir contigo ya fue un acierto.”', note: 'Nota al margen: Así de simple, sin exagerar.' },
+      { id: 7, num: 'Tomo VII', title: 'Tu capítulo', quote: '“Ojalá siempre encuentres un color, una canción y un libro que te hagan sentir en casa.”', note: 'Nota al margen: Y si falta alguna recomendación, el turno es tuyo.' },
+      { id: 8, num: 'Tomo VIII', title: 'Por leer', quote: '“Las mejores historias casi nunca están escritas al principio; se van armando una conversación a la vez.”', note: 'Nota al margen: Continuará...' }
+    ];
+
+    let currentBookIndex = 0;
+    let savedIds = new Set();
+    let showOnlySaved = false;
+
+    const shelfGrid = document.getElementById('shelfGrid');
+    const savedCount = document.getElementById('savedCount');
+
+    function renderShelf() {
+      const list = showOnlySaved ? books.filter(b => savedIds.has(b.id)) : books;
+      shelfGrid.innerHTML = '';
+      if (list.length === 0) {
+        shelfGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:1rem;">Aún no has guardado ningún marcapáginas.</div>';
+        return;
+      }
+      list.forEach(book => {
+        const idx = books.findIndex(b => b.id === book.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'book-card' + (idx === currentBookIndex ? ' selected' : '');
+        card.innerHTML = `
+          ${savedIds.has(book.id) ? '<span class="bookmark-dot">★</span>' : ''}
+          <span class="book-num">${book.num}</span>
+          <span class="book-title">${book.title}</span>
+        `;
+        card.addEventListener('click', () => {
+          currentBookIndex = idx;
+          renderReader();
+          renderShelf();
+        });
+        shelfGrid.appendChild(card);
+      });
+    }
+
+    function renderReader() {
+      const b = books[currentBookIndex];
+      document.getElementById('readerNum').textContent = b.num;
+      document.getElementById('readerTitle').textContent = b.title;
+      document.getElementById('readerQuote').textContent = b.quote;
+      document.getElementById('readerNote').textContent = b.note;
+      document.getElementById('bookmarkBtn').textContent = savedIds.has(b.id) ? 'Quitar marcapáginas ★' : 'Guardar marcapáginas';
+      savedCount.textContent = savedIds.size;
+    }
+
+    document.getElementById('prevBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex - 1 + books.length) % books.length;
+      renderReader(); renderShelf();
+    });
+    document.getElementById('nextBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex + 1) % books.length;
+      renderReader(); renderShelf();
+    });
+    document.getElementById('bookmarkBtn').addEventListener('click', () => {
+      const id = books[currentBookIndex].id;
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      renderReader(); renderShelf();
+    });
+    document.getElementById('filterAll').addEventListener('click', () => {
+      showOnlySaved = false;
+      document.getElementById('filterAll').classList.add('active');
+      document.getElementById('filterSaved').classList.remove('active');
+      renderShelf();
+    });
+    document.getElementById('filterSaved').addEventListener('click', () => {
+      showOnlySaved = true;
+      document.getElementById('filterSaved').classList.add('active');
+      document.getElementById('filterAll').classList.remove('active');
+      renderShelf();
+    });
+
+    renderReader();
+    renderShelf();
+
+    // Audio: melodía por defecto (Web Audio API) + archivo/URL personalizada
+    let audioCtx = null;
+    let isPlaying = false;
+    let noteTimer = null;
+    let customObjectUrl = null;
+    let useCustomAudio = false;
+    const notes = [261.63, 329.63, 392.00, 493.88, 392.00, 329.63, 293.66, 349.23];
+    let step = 0;
+
+    const customAudio = document.getElementById('customAudio');
+    const playBtn = document.getElementById('playBtn');
+    const audioStatus = document.getElementById('audioStatus');
+    const audioTrackName = document.getElementById('audioTrackName');
+
+    function stopSynth() {
+      isPlaying = false;
+      clearTimeout(noteTimer);
+    }
+
+    function playSoftNote() {
+      if (!isPlaying || !audioCtx || useCustomAudio) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = notes[step % notes.length];
+      step++;
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 0.35);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.2);
+      noteTimer = setTimeout(playSoftNote, 1300);
+    }
+
+    function setCustomSource(src, label) {
+      stopSynth();
+      useCustomAudio = true;
+      customAudio.src = src;
+      audioTrackName.textContent = label || 'Audio personalizado';
+      audioStatus.textContent = 'Listo para reproducir';
+      customAudio.play().then(() => {
+        isPlaying = true;
+        playBtn.textContent = 'Pausar';
+        audioStatus.textContent = 'Reproduciendo tu música...';
+      }).catch(() => {
+        playBtn.textContent = 'Escuchar';
+        audioStatus.textContent = 'Toca Escuchar para iniciar';
+      });
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (useCustomAudio && customAudio.src) {
+        if (customAudio.paused) {
+          customAudio.play().then(() => {
+            isPlaying = true;
+            playBtn.textContent = 'Pausar';
+            audioStatus.textContent = 'Reproduciendo tu música...';
+          }).catch(() => {
+            audioStatus.textContent = 'No se pudo reproducir ese audio.';
+          });
+        } else {
+          customAudio.pause();
+          isPlaying = false;
+          playBtn.textContent = 'Escuchar';
+          audioStatus.textContent = 'Música en pausa';
+        }
+        return;
+      }
+
+      if (!isPlaying) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = true;
+        playBtn.textContent = 'Pausar';
+        audioStatus.textContent = 'Reproduciendo melodía...';
+        playSoftNote();
+      } else {
+        stopSynth();
+        playBtn.textContent = 'Escuchar';
+        audioStatus.textContent = 'Melodía en pausa';
+      }
+    });
+
+    document.getElementById('audioFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (customObjectUrl) URL.revokeObjectURL(customObjectUrl);
+      customObjectUrl = URL.createObjectURL(file);
+      setCustomSource(customObjectUrl, file.name);
+    });
+
+    document.getElementById('applyAudioUrlBtn').addEventListener('click', () => {
+      const url = document.getElementById('audioUrlInput').value.trim();
+      if (!url) return;
+      setCustomSource(url, 'Enlace de audio');
+    });
+
+    document.getElementById('resetAudioBtn').addEventListener('click', () => {
+      customAudio.pause();
+      customAudio.removeAttribute('src');
+      if (customObjectUrl) {
+        URL.revokeObjectURL(customObjectUrl);
+        customObjectUrl = null;
+      }
+      useCustomAudio = false;
+      stopSynth();
+      playBtn.textContent = 'Escuchar';
+      audioTrackName.textContent = 'Música de fondo suave';
+      audioStatus.textContent = 'Melodía instrumental tranquila (o sube la tuya)';
+    });
+
+    // Vale de café
+    document.getElementById('couponBtn').addEventListener('click', () => {
+      document.getElementById('couponReveal').classList.add('open');
+      document.getElementById('couponBtn').style.display = 'none';
+    });
+
+    function getCoffeeSummary() {
+      const d = document.getElementById('coffeeDate').value;
+      const t = document.getElementById('coffeeTime').value;
+      const n = document.getElementById('coffeeNote').value.trim();
+      return `Invitación de café con Rosmery
+Fecha: ${d || 'por definir'}
+Hora: ${t || 'por definir'}${n ? `
+Nota/Lugar: ${n}` : ''}`;
+    }
+
+    function showStatus(msg) {
+      const box = document.getElementById('coffeeStatus');
+      box.textContent = msg;
+      box.classList.add('show');
+    }
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = getCoffeeSummary();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showStatus('Resumen copiado. Ya puedes pegarlo y enviarlo a Mario.');
+        }).catch(() => showStatus(text));
+      } else {
+        showStatus(text);
+      }
+    });
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const d = document.getElementById('coffeeDate').value;
+      const t = document.getElementById('coffeeTime').value;
+      if (!d || !t) {
+        showStatus('Por favor elige una fecha y una hora primero.');
+        return;
+      }
+      const start = new Date(`${d}T${t}`);
+      const end = new Date(start.getTime() + 90 * 60000);
+      const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+      const note = document.getElementById('coffeeNote').value.trim() || 'Café pendiente';
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        `DTSTART:${fmt(start)}`,
+        `DTEND:${fmt(end)}`,
+        'SUMMARY:Café con Mario',
+        `DESCRIPTION:${note}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cafe-con-mario.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus('Archivo de calendario descargado.');
+    });
+
+    document.getElementById('sendCoffeeBtn').addEventListener('click', async () => {
+      const d = document.getElementById('coffeeDate').value;
+      const t = document.getElementById('coffeeTime').value;
+      const n = document.getElementById('coffeeNote').value.trim();
+      if (!d || !t) {
+        showStatus('Elige primero la fecha y la hora para enviar la cita.');
+        return;
+      }
+      showStatus('Enviando invitación a Mario...');
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/Mariofernan140@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            _subject: 'Cita de café confirmada - Rosmery',
+            fecha: d,
+            hora: t,
+            nota: n || 'Sin nota adicional'
+          })
+        });
+        clearTimeout(timer);
+        if (res.ok) {
+          showStatus('Listo: invitación enviada al correo de Mario.');
+        } else {
+          throw new Error('blocked');
+        }
+      } catch (err) {
+        clearTimeout(timer);
+        const summary = getCoffeeSummary();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        }
+        showStatus('No hubo respuesta del correo a tiempo, pero el resumen ya quedó copiado para que se lo envíes a Mario.');
+      }
+    });
+
+    // Epílogo
+    document.getElementById('toggleLetterBtn').addEventListener('click', () => {
+      const body = document.getElementById('letterBody');
+      const btn = document.getElementById('toggleLetterBtn');
+      const isOpen = body.classList.toggle('open');
+      btn.textContent = isOpen ? 'Cerrar epílogo' : 'Abrir epílogo';
+    });
+  </script>
+</body>
+</html>
