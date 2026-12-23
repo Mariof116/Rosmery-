@@ -395,4 +395,411 @@
       width: clamp(92px, 14vw, 152px);
       height: auto;
       z-index: 30;
-      pointer-events: none
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.12));
+    }
+    body[data-theme="noche"] .corner-rosmery {
+      mix-blend-mode: normal;
+      background: rgba(253, 250, 246, 0.92);
+      padding: 6px;
+      border-radius: 18px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+    }
+    @media (max-width: 600px) {
+      .corner-rosmery {
+        width: 78px;
+        right: 12px;
+        bottom: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle, header > * { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#estante">Cap. I · Estante</a>
+    <a href="#cafe">Cap. II · Un café</a>
+    <a href="#epilogo">Epílogo</a>
+  </nav>
+
+  <div class="container">
+    <header id="inicio">
+      <div class="eyebrow">Edición especial · Desde el 15 de noviembre</div>
+      <h1>Para Rosmery</h1>
+      <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
+
+      <div class="palette-picker">
+        <span class="palette-label">Como aún no sé cuál es tu color favorito, elige el de esta página:</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Paleta de colores">
+          <button class="swatch active" data-theme="terracota" style="background:#b07d62" aria-label="Terracota cálido" aria-pressed="true"></button>
+          <button class="swatch" data-theme="salvia" style="background:#6d8471" aria-label="Verde salvia" aria-pressed="false"></button>
+          <button class="swatch" data-theme="lavanda" style="background:#7d6b91" aria-label="Lavanda suave" aria-pressed="false"></button>
+          <button class="swatch" data-theme="rosa" style="background:#b57380" aria-label="Rosa antiguo" aria-pressed="false"></button>
+          <button class="swatch" data-theme="azul" style="background:#5b748c" aria-label="Azul lectura" aria-pressed="false"></button>
+          <button class="swatch" data-theme="noche" style="background:#2b2826" aria-label="Tinta nocturna" aria-pressed="false"></button>
+        </div>
+      </div>
+
+      <div class="audio-card">
+        <div class="audio-top">
+          <div class="audio-info">
+            <div class="audio-title">
+              <span id="audioTrackName">Bruno Mars - Just The Way You Are</span>
+              <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <div class="audio-sub" id="audioStatus">Lista para reproducir</div>
+          </div>
+          <button class="btn" id="playBtn" type="button">Escuchar</button>
+        </div>
+        <audio id="customAudio" preload="metadata" loop style="display:none;"></audio>
+      </div>
+    </header>
+
+    <section id="estante">
+      <span class="chapter-tag">Capítulo I · Tiempo de lectura: 1 min</span>
+      <h2>El estante de frases</h2>
+      <p class="section-desc">Toca cualquier tomo para abrirlo. Si alguno te gusta más, guárdalo con el marcapáginas.</p>
+
+      <div class="shelf-controls">
+        <div class="filter-group">
+          <button class="chip active" id="filterAll" type="button">Todos (8)</button>
+          <button class="chip" id="filterSaved" type="button">Marcados (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="shelf-grid" id="shelfGrid"></div>
+
+      <div class="reader-box" id="readerBox">
+        <span class="chapter-tag" id="readerNum">Tomo I</span>
+        <h3 class="serif" id="readerTitle" style="font-size:1.5rem;">15 de noviembre</h3>
+        <div class="reader-quote" id="readerQuote"></div>
+        <div class="reader-note" id="readerNote"></div>
+        <div class="reader-actions">
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-outline" id="prevBookBtn" type="button">Anterior</button>
+            <button class="btn btn-outline" id="nextBookBtn" type="button">Siguiente</button>
+          </div>
+          <button class="btn" id="bookmarkBtn" type="button">Guardar marcapáginas</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="cafe">
+      <span class="chapter-tag">Capítulo II · Pausa obligatoria</span>
+      <h2>Un café pendiente</h2>
+      <p class="section-desc">Porque las buenas conversaciones (y los buenos libros) siempre van mejor con una taza en la mano.</p>
+
+      <button class="coupon-btn" id="couponBtn" type="button">
+        <div class="eyebrow" style="margin-bottom:0.35rem;">Vale especial</div>
+        <div class="serif" style="font-size:1.8rem; font-weight:600; color:var(--text);">Cita para un café · válido solo por un día</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-top:0.35rem;">Toca aquí para canjear</div>
+      </button>
+
+      <div class="coupon-reveal" id="couponReveal">
+        <div class="eyebrow">Plot twist</div>
+        <h3 class="serif" style="font-size:1.7rem; margin-bottom:0.35rem;">Mentira, válido para las veces que desees.</h3>
+        <p style="font-size:0.93rem; color:var(--muted);">Tú dime fecha y hora y yo me encargo del café.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="coffeeDate">Fecha</label>
+            <input type="date" id="coffeeDate" />
+          </div>
+          <div>
+            <label for="coffeeTime">Hora</label>
+            <input type="time" id="coffeeTime" />
+          </div>
+        </div>
+        <div>
+          <label for="coffeeNote">¿Algún lugar favorito o antojo? (opcional)</label>
+          <input type="text" id="coffeeNote" placeholder="Ej. un café tranquilo para conversar..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="sendCoffeeBtn" type="button">Preparar mensaje</button>
+          <button class="btn btn-outline" id="downloadIcsBtn" type="button">Guardar en calendario (.ics)</button>
+          <button class="btn btn-outline" id="copySummaryBtn" type="button">Copiar resumen</button>
+        </div>
+
+        <div class="status-msg" id="coffeeStatus"></div>
+      </div>
+    </section>
+
+    <section id="epilogo">
+      <span class="chapter-tag">Epílogo</span>
+      <h2>Una nota antes de cerrar</h2>
+      <p class="section-desc">Sin prisas ni presiones, solo unas palabras sinceras.</p>
+
+      <div class="letter-card">
+        <button class="btn" id="toggleLetterBtn" type="button">Abrir epílogo</button>
+        <div class="letter-body" id="letterBody">
+          <p>Rosmery,</p>
+          <p>Desde que te conocí el 15 de noviembre me ha gustado mucho lo fácil y natural que se siente conversar contigo. Entre bromas de ser <em>twins</em> y charlas a deshora, terminaste siendo una de las partes más bonitas de estos días.</p>
+          <p>Hay personas que pasan por tu rutina sin dejar huella y otras que, sin proponérselo, cambian el tono de la semana. Contigo ha sido fácil hablar de cualquier cosa: desde un detalle sin importancia hasta esas pausas en las que uno se queda pensando un poco más de la cuenta.</p>
+          <p>No hice esta página para presionar nada ni para sonar intenso; la hice porque me nació tener un detalle tranquilo, diferente y que fuera muy tuyo —un rincón donde pudieras elegir color, detenerte en una frase y leer a tu propio ritmo.</p>
+          <p>Si algún día te apetece cambiar la pantalla por una mesa cerca de la ventana, el café sigue pendiente sin fecha de vencimiento. Y si no, igual me alegra que hayas pasado por aquí.</p>
+          <p style="font-style:italic; color:var(--muted);">— Mario</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>Hecho con calma y café · Edición dedicada a Rosmery</footer>
+  </div>
+
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+  <img
+    src="./rosmery-esquina.png"
+    alt="Ilustración de Rosmery caminando"
+    class="corner-rosmery"
+  />
+
+  <script>
+    const STORAGE_KEY = 'rosmery_edicion_v1';
+    const themes = {
+      terracota: { bg: '#fdfaf6', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
+      salvia:    { bg: '#f6faf7', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
+      lavanda:   { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
+      rosa:      { bg: '#fcf7f8', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
+      azul:      { bg: '#f5f8fb', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
+      noche:     { bg: '#1e1c1a', surface: '#282522', nav: 'rgba(40,37,34,0.90)', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
+    };
+
+    const books = [
+      { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
+      { id: 2, num: 'Tomo II', title: 'Twins', quote: '“Qué coincidencia tan curiosa encontrarse con alguien que entiende el mismo ritmo, los mismos códigos y hasta los mismos silencios.”', note: 'Nota al margen: A veces pensar parecido simplifica todo.' },
+      { id: 3, num: 'Tomo III', title: 'Entre páginas', quote: '“Si fueras un libro, serías de esos que uno subraya con cuidado y deja con un marcapáginas para no perder el hilo.”', note: 'Nota al margen: Porque los buenos detalles siempre merecen releerse.' },
+      { id: 4, num: 'Tomo IV', title: 'Sin prisa', quote: '“Lo mejor de conocerte poco a poco es que nada se siente forzado: cada conversación fluye como una página que da gusto pasar.”', note: 'Nota al margen: Leer sin apuro también es una forma de disfrutar.' },
+      { id: 5, num: 'Tomo V', title: 'Aroma a café', quote: '“Algunas charlas merecen pantalla; otras, sin duda, merecen una mesa tranquila y dos tazas calientes.”', note: 'Nota al margen: Ver Capítulo II para más detalles.' },
+      { id: 6, num: 'Tomo VI', title: 'Pequeñas certezas', quote: '“No hace falta prometer grandes historias para saber que coincidir contigo ya fue un acierto.”', note: 'Nota al margen: Así de simple, sin exagerar.' },
+      { id: 7, num: 'Tomo VII', title: 'Tu capítulo', quote: '“Ojalá siempre encuentres un color, una canción y un libro que te hagan sentir en casa.”', note: 'Nota al margen: Y si falta alguna recomendación, el turno es tuyo.' },
+      { id: 8, num: 'Tomo VIII', title: 'Por leer', quote: '“Las mejores historias casi nunca están escritas al principio; se van armando una conversación a la vez.”', note: 'Nota al margen: Continuará...' }
+    ];
+
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(patch) {
+      try {
+        const next = { ...loadState(), ...patch };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+    }
+
+    const initialState = loadState();
+    let currentTheme = themes[initialState.theme] ? initialState.theme : 'terracota';
+    let currentBookIndex = Number.isInteger(initialState.bookIndex) && books[initialState.bookIndex] ? initialState.bookIndex : 0;
+    const savedIds = new Set(Array.isArray(initialState.savedIds) ? initialState.savedIds : []);
+    let showOnlySaved = false;
+
+    function applyTheme(name) {
+      const t = themes[name] || themes.terracota;
+      currentTheme = name;
+      document.body.dataset.theme = name;
+      const r = document.documentElement.style;
+      r.setProperty('--bg', t.bg);
+      r.setProperty('--surface', t.surface);
+      r.setProperty('--surface-translucent', name === 'noche' ? 'rgba(40, 37, 34, 0.88)' : 'rgba(255, 255, 255, 0.86)');
+      r.setProperty('--nav-bg', t.nav);
+      r.setProperty('--text', t.text);
+      r.setProperty('--muted', t.muted);
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--accent-soft', t.soft);
+      r.setProperty('--border', t.border);
+
+      document.querySelectorAll('.swatch').forEach(btn => {
+        const active = btn.dataset.theme === name;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      saveState({ theme: name });
+    }
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+
+    const shelfGrid = document.getElementById('shelfGrid');
+    const savedCount = document.getElementById('savedCount');
+
+    function renderShelf() {
+      const list = showOnlySaved ? books.filter(b => savedIds.has(b.id)) : books;
+      shelfGrid.innerHTML = '';
+      if (!list.length) {
+        shelfGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:1rem;">Aún no has guardado ningún marcapáginas.</div>';
+        return;
+      }
+      list.forEach(book => {
+        const idx = books.findIndex(b => b.id === book.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'book-card' + (idx === currentBookIndex ? ' selected' : '');
+        card.innerHTML = `
+          ${savedIds.has(book.id) ? '<span class="bookmark-dot">★</span>' : ''}
+          <span class="book-num">${book.num}</span>
+          <span class="book-title">${book.title}</span>
+        `;
+        card.addEventListener('click', () => {
+          currentBookIndex = idx;
+          saveState({ bookIndex: idx });
+          renderReader();
+          renderShelf();
+        });
+        shelfGrid.appendChild(card);
+      });
+    }
+
+    function renderReader() {
+      const b = books[currentBookIndex];
+      document.getElementById('readerNum').textContent = b.num;
+      document.getElementById('readerTitle').textContent = b.title;
+      document.getElementById('readerQuote').textContent = b.quote;
+      document.getElementById('readerNote').textContent = b.note;
+      document.getElementById('bookmarkBtn').textContent = savedIds.has(b.id) ? 'Quitar marcapáginas ★' : 'Guardar marcapáginas';
+      savedCount.textContent = savedIds.size;
+    }
+
+    document.getElementById('prevBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex - 1 + books.length) % books.length;
+      saveState({ bookIndex: currentBookIndex });
+      renderReader(); renderShelf();
+    });
+    document.getElementById('nextBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex + 1) % books.length;
+      saveState({ bookIndex: currentBookIndex });
+      renderReader(); renderShelf();
+    });
+    document.getElementById('bookmarkBtn').addEventListener('click', () => {
+      const id = books[currentBookIndex].id;
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      saveState({ savedIds: [...savedIds] });
+      renderReader(); renderShelf();
+    });
+    document.getElementById('filterAll').addEventListener('click', () => {
+      showOnlySaved = false;
+      document.getElementById('filterAll').classList.add('active');
+      document.getElementById('filterSaved').classList.remove('active');
+      renderShelf();
+    });
+    document.getElementById('filterSaved').addEventListener('click', () => {
+      showOnlySaved = true;
+      document.getElementById('filterSaved').classList.add('active');
+      document.getElementById('filterAll').classList.remove('active');
+      renderShelf();
+    });
+
+    applyTheme(currentTheme);
+    renderReader();
+    renderShelf();
+
+    // Ajusta este nombre si tu archivo se llama musica.mp3
+    const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
+    const customAudio = document.getElementById('customAudio');
+    const playBtn = document.getElementById('playBtn');
+    const audioStatus = document.getElementById('audioStatus');
+    const eqBars = document.getElementById('eqBars');
+    customAudio.src = FIXED_TRACK_SRC;
+
+    playBtn.addEventListener('click', () => {
+      if (customAudio.paused) {
+        customAudio.play().then(() => {
+          playBtn.textContent = 'Pausar';
+          audioStatus.textContent = 'Reproduciendo...';
+          eqBars.classList.add('playing');
+        }).catch(() => {
+          playBtn.textContent = 'Escuchar';
+          audioStatus.textContent = 'No se pudo reproducir el archivo de audio';
+          eqBars.classList.remove('playing');
+        });
+      } else {
+        customAudio.pause();
+        playBtn.textContent = 'Escuchar';
+        audioStatus.textContent = 'En pausa';
+        eqBars.classList.remove('playing');
+      }
+    });
+
+    const couponReveal = document.getElementById('couponReveal');
+    const coffeeStatus = document.getElementById('coffeeStatus');
+    document.getElementById('couponBtn').addEventListener('click', () => couponReveal.classList.toggle('open'));
+
+    function buildSummary() {
+      const date = document.getElementById('coffeeDate').value || 'por definir';
+      const time = document.getElementById('coffeeTime').value || 'por definir';
+      const note = document.getElementById('coffeeNote').value.trim();
+      return `Vale de café (Para Rosmery) · Fecha: ${date} · Hora: ${time}${note ? ' · Nota: ' + note : ''}`;
+    }
+
+    document.getElementById('sendCoffeeBtn').addEventListener('click', () => {
+      const summary = buildSummary();
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(summary)}`;
+      coffeeStatus.innerHTML = `${summary} · <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Abrir en WhatsApp</a>`;
+      coffeeStatus.classList.add('show');
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = buildSummary();
+      navigator.clipboard?.writeText(text).then(() => {
+        coffeeStatus.textContent = 'Resumen copiado al portapapeles.';
+        coffeeStatus.classList.add('show');
+      }).catch(() => {
+        coffeeStatus.textContent = text;
+        coffeeStatus.classList.add('show');
+      });
+    });
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const dateVal = document.getElementById('coffeeDate').value;
+      const timeVal = document.getElementById('coffeeTime').value || '16:00';
+      const [hh, mm] = timeVal.split(':').map(Number);
+      const base = dateVal ? dateVal.replace(/-/g, '') : '20261228';
+      const endHour = String((hh + 1) % 24).padStart(2, '0');
+      const start = `${base}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
+      const end = `${base}T${endHour}${String(mm).padStart(2, '0')}00`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'SUMMARY:Café pendiente · Para Rosmery',
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `DESCRIPTION:${buildSummary()}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cafe-rosmery.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('toggleLetterBtn').addEventListener('click', () => {
+      const body = document.getElementById('letterBody');
+      const open = body.classList.toggle('open');
+      document.getElementById('toggleLetterBtn').textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
+    });
+
+    const particles = document.getElementById('bgParticles');
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      const size = 4 + Math.random() * 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (12 + Math.random() * 14) + 's';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      particles.appendChild(p);
+    }
+  </script>
+</body>
+</html>
