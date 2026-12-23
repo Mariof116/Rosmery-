@@ -3,491 +3,880 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Para Rosmery</title>
+  <title>Para Rosmery · Edición Especial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fbf7f2;
+      --bg: #fdfaf6;
       --surface: #ffffff;
-      --ink: #2b2420;
-      --muted: #6f645c;
-      --accent: #a66d52;
-      --border: rgba(43, 36, 32, 0.12);
+      --text: #2c2825;
+      --muted: #6e655e;
+      --accent: #b07d62;
+      --accent-soft: #f2e8e2;
+      --border: #e6ddd5;
     }
 
-    body[data-theme="salvia"] {
-      --bg: #f3f6f2;
-      --accent: #5d7863;
-    }
-
-    body[data-theme="lila"] {
-      --bg: #f6f3fa;
-      --accent: #73608c;
-    }
-
-    body[data-theme="rosa"] {
-      --bg: #faf2f4;
-      --accent: #a86475;
-    }
-
-    body[data-theme="oceano"] {
-      --bg: #f1f6f9;
-      --accent: #4c728c;
-    }
-
-    body[data-theme="noche"] {
-      --bg: #161413;
-      --surface: #211e1c;
-      --ink: #f4eee8;
-      --muted: #b6aaa0;
-      --accent: #c4886a;
-      --border: rgba(244, 238, 232, 0.14);
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: Georgia, "Times New Roman", serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.6;
-      transition: background 0.3s ease, color 0.3s ease;
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.45s ease, color 0.45s ease;
+      padding-bottom: 11rem;
+      position: relative;
+      overflow-x: hidden;
     }
+
+    h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+    /* Navegación superior */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    body[data-theme="noche"] nav {
+      background: rgba(40, 37, 34, 0.88);
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    nav a:hover { color: var(--accent); }
 
     .container {
       max-width: 760px;
       margin: 0 auto;
-      padding: 56px 20px 88px;
+      padding: 0 1.25rem;
       position: relative;
       z-index: 2;
     }
 
+    /* Portada */
     header {
       text-align: center;
-      margin-bottom: 36px;
+      padding: 4.5rem 1rem 3rem;
     }
-
-    h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
+    header > * {
+      animation: heroReveal 0.7s ease both;
+    }
+    header > *:nth-child(2) { animation-delay: 0.08s; }
+    header > *:nth-child(3) { animation-delay: 0.16s; }
+    header > *:nth-child(4) { animation-delay: 0.24s; }
+    header > *:nth-child(5) { animation-delay: 0.32s; }
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: clamp(2.6rem, 7vw, 4rem);
       font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
     }
-
-    .subtitle {
-      margin: 0 auto;
-      max-width: 520px;
+    header p.subtitle {
       color: var(--muted);
-      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 2rem;
     }
 
-    .panel {
+    /* Selector de color */
+    .palette-picker {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 20px 24px;
-      margin: 0 auto 20px;
-      max-width: 560px;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 0.9rem 1.25rem;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.03);
     }
-
-    .themes {
+    .palette-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+    .swatches {
       display: flex;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 12px;
-      flex-wrap: wrap;
+      gap: 0.6rem;
     }
-
-    .theme-btn {
-      width: 34px;
-      height: 34px;
+    .swatch {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: 2px solid transparent;
       cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.15);
     }
 
-    .theme-btn[aria-pressed="true"] {
-      border-color: var(--ink);
-      transform: scale(1.08);
+    /* Reproductor de música */
+    .audio-card {
+      margin: 2rem auto 0;
+      max-width: 480px;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      backdrop-filter: blur(8px);
     }
-
-    .player {
+    .audio-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
+      gap: 0.85rem;
     }
-
-    .player-meta strong {
-      display: block;
-      font-size: 1rem;
-    }
-
-    .player-meta span {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .player-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-accent {
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 18px;
+    .audio-info { text-align: left; }
+    .audio-title { font-size: 0.88rem; font-weight: 500; }
+    .audio-sub { font-size: 0.75rem; color: var(--muted); }
+    .btn {
       background: var(--accent);
       color: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-ghost {
-      border: 1px solid var(--border);
+      border: none;
+      padding: 0.55rem 1.05rem;
       border-radius: 999px;
-      padding: 10px 16px;
-      background: transparent;
-      color: var(--ink);
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      font-family: inherit;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
     }
-
-    .player-error {
-      width: 100%;
-      margin: 8px 0 0;
-      color: #b43b3b;
-      font-size: 0.88rem;
-      min-height: 1.2em;
-    }
-
-    .divider {
-      border: 0;
-      border-top: 1px solid var(--border);
-      margin: 44px 0;
-    }
-
-    .chapter-label {
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 0.42rem 0.82rem; font-size: 0.76rem; }
+    .btn-outline {
+      background: transparent;
       color: var(--accent);
-      letter-spacing: 0.14em;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      font-family: system-ui, -apple-system, sans-serif;
+      border: 1px solid var(--accent);
     }
 
-    h2 {
-      margin: 8px 0 10px;
+    /* Secciones */
+    section {
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+    }
+    .chapter-tag {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+    section h2 {
       font-size: 2rem;
       font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
     }
 
-    .shelf {
+    /* Filtros de estante */
+    .shelf-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .filter-group { display: flex; gap: 0.5rem; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Estante de 8 tomos */
+    .shelf-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      margin-top: 22px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .shelf-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .book-card {
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 1rem 0.85rem;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      text-align: left;
+      position: relative;
+      min-height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+    }
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .book-card.selected { background: var(--accent-soft); }
+    .book-num {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .book-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-top: 0.35rem;
+    }
+    .bookmark-dot {
+      position: absolute;
+      top: 0.65rem;
+      right: 0.65rem;
+      font-size: 0.85rem;
+      color: var(--accent);
     }
 
-    .book {
+    /* Página abierta */
+    .reader-box {
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .reader-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      font-style: italic;
+      line-height: 1.45;
+      margin: 0.75rem 0 1rem;
+    }
+    .reader-note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 1.35rem;
+    }
+    .reader-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Vale de café */
+    .coupon-btn {
+      width: 100%;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .coupon-btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .coupon-reveal {
+      display: none;
+      margin-top: 1.25rem;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
-      text-align: left;
-      cursor: pointer;
-      color: inherit;
+      padding: 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      animation: fadeIn 0.35s ease;
     }
-
-    .book-reader {
-      margin-top: 18px;
-      background: var(--surface);
+    .coupon-reveal.open { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      margin: 1.25rem 0;
+    }
+    @media (min-width: 520px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .status-msg.show {
+      display: block;
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
     }
 
-    .coupon {
-      background: var(--surface);
-      border: 1px dashed var(--accent);
-      border-radius: 20px;
-      padding: 24px;
-      margin-top: 18px;
+    /* Epílogo */
+    .letter-card {
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .letter-body {
+      display: none;
+      text-align: left;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      color: var(--text);
+    }
+    .letter-body.open { display: block; animation: fadeIn 0.4s ease; }
+    .letter-body p { margin-bottom: 1.05rem; }
+
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
 
-    /* Ventana modal pequeña con imagen */
-    .walk-modal {
+    /* Partículas literarias suaves */
+    .bg-particles {
       position: fixed;
       inset: 0;
-      z-index: 90;
-      display: none;
-      place-items: center;
-      padding: 20px;
-      background: rgba(18, 15, 13, 0.55);
-      backdrop-filter: blur(4px);
-    }
-
-    .walk-modal.is-open {
-      display: grid;
-    }
-
-    .walk-modal__card {
-      width: min(92vw, 430px);
-      padding: 16px;
-      border-radius: 20px;
-      background: #171514;
-      color: #f6f1eb;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-    }
-
-    .walk-modal__header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 12px;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    .walk-modal__title {
-      margin: 0;
-      font-size: 0.96rem;
-      font-weight: 600;
-    }
-
-    .walk-modal__close {
-      border: 0;
-      border-radius: 999px;
-      padding: 6px 12px;
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      font: inherit;
-      cursor: pointer;
-    }
-
-    .walk-modal__stage {
-      border-radius: 14px;
+      pointer-events: none;
+      z-index: 0;
       overflow: hidden;
-      background: #0d0c0c;
+    }
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) translateX(0); opacity: 0; }
+      15% { opacity: 0.25; }
+      85% { opacity: 0.2; }
+      100% { transform: translateY(-105vh) translateX(25px); opacity: 0; }
     }
 
-    .walk-modal__img {
-      display: block;
-      width: 100%;
-      height: auto;
+    /* Ecualizador junto al nombre de la canción */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--accent);
+      transition: height 0.2s ease;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+    .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
+    .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+
+    /* Video de Rosmery: de la derecha al centro y desvaneciendo (12s) */
+    .bg-walk {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.bg-walk.is-visible {
+  display: grid;
+}
+.bg-walk video {
+  width: min(90vw, 820px);
+  height: auto;
+  opacity: 0.40;
+  will-change: transform, opacity;
+  animation: rosmery-paso-centro 12s linear infinite;
+}
+    @keyframes rosmery-paso-centro {
+      0% {
+        transform: translateX(65vw) scale(0.96);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      78% {
+        transform: translateX(0) scale(1.16);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-4vw) scale(1.22);
+        opacity: 0;
+      }
     }
   </style>
 </head>
-<body data-theme="terracota">
-  <main class="container">
-    <header>
+<body>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#estante">Cap. I · Estante</a>
+    <a href="#cafe">Cap. II · Un café</a>
+    <a href="#epilogo">Epílogo</a>
+  </nav>
+
+  <div class="container">
+    <header id="inicio">
+      <div class="eyebrow">Edición especial · Desde el 15 de noviembre</div>
       <h1>Para Rosmery</h1>
-      <p class="subtitle">
-        Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.
-      </p>
+      <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
+
+      <div class="palette-picker">
+        <span class="palette-label">Como aún no sé cuál es tu color favorito, elige el de esta página:</span>
+        <div class="swatches" id="swatches">
+          <button class="swatch active" data-theme="terracota" style="background:#b07d62" title="Terracota cálido"></button>
+          <button class="swatch" data-theme="salvia" style="background:#6d8471" title="Verde salvia"></button>
+          <button class="swatch" data-theme="lavanda" style="background:#7d6b91" title="Lavanda suave"></button>
+          <button class="swatch" data-theme="rosa" style="background:#b57380" title="Rosa antiguo"></button>
+          <button class="swatch" data-theme="azul" style="background:#5b748c" title="Azul lectura"></button>
+          <button class="swatch" data-theme="noche" style="background:#2b2826" title="Tinta nocturna"></button>
+        </div>
+      </div>
+
+      <div class="audio-card">
+        <div class="audio-top">
+          <div class="audio-info">
+            <div class="audio-title">
+              <span id="audioTrackName">Bruno Mars - Just The Way You Are</span>
+              <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+            <div class="audio-sub" id="audioStatus">Lista para reproducir</div>
+          </div>
+          <button class="btn" id="playBtn" type="button">Escuchar</button>
+        </div>
+        <audio id="customAudio" preload="metadata" loop style="display:none;"></audio>
+      </div>
     </header>
 
-    <section class="panel" aria-label="Color de la página">
-      <div style="text-align:center; color:var(--muted); font-size:0.95rem;">
-        Como aún no sé cuál es tu color favorito, elige el de esta página:
-      </div>
-      <div class="themes">
-        <button class="theme-btn" data-theme="terracota" aria-pressed="true" style="background:#a66d52;" title="Terracota"></button>
-        <button class="theme-btn" data-theme="salvia" aria-pressed="false" style="background:#5d7863;" title="Salvia"></button>
-        <button class="theme-btn" data-theme="lila" aria-pressed="false" style="background:#73608c;" title="Lila"></button>
-        <button class="theme-btn" data-theme="rosa" aria-pressed="false" style="background:#a86475;" title="Rosa"></button>
-        <button class="theme-btn" data-theme="oceano" aria-pressed="false" style="background:#4c728c;" title="Océano"></button>
-        <button class="theme-btn" data-theme="noche" aria-pressed="false" style="background:#211e1c;" title="Noche"></button>
-      </div>
-    </section>
-
-    <section class="panel player" aria-label="Reproductor de música">
-      <div class="player-meta">
-        <strong>Bruno Mars - Just The Way You Are</strong>
-        <span id="playerStatus">Lista para reproducir</span>
-      </div>
-      <div class="player-actions">
-        <button id="playBtn" class="btn-accent" type="button">Escuchar</button>
-        <button id="openWalkModalBtn" class="btn-ghost" type="button">Ver ilustración</button>
-      </div>
-      <p id="playerError" class="player-error" role="status"></p>
-      <audio id="audioPlayer" preload="metadata"></audio>
-    </section>
-
-    <hr class="divider" />
-
-    <section>
-      <div class="chapter-label">Capítulo I · Tiempo de lectura: 1 min</div>
+    <!-- Capítulo I: Estante de 8 tomos -->
+    <section id="estante">
+      <span class="chapter-tag">Capítulo I · Tiempo de lectura: 1 min</span>
       <h2>El estante de frases</h2>
-      <p class="subtitle" style="margin:0;">
-        Toca cualquier tomo para abrirlo. Si alguno te gusta más, guárdalo con el marcapáginas.
-      </p>
+      <p class="section-desc">Toca cualquier tomo para abrirlo. Si alguno te gusta más, guárdalo con el marcapáginas.</p>
 
-      <div id="shelf" class="shelf"></div>
+      <div class="shelf-controls">
+        <div class="filter-group">
+          <button class="chip active" id="filterAll" type="button">Todos (8)</button>
+          <button class="chip" id="filterSaved" type="button">Marcados (<span id="savedCount">0</span>)</button>
+        </div>
+      </div>
 
-      <div id="bookReader" class="book-reader" hidden>
-        <h3 id="bookTitle" style="margin:0 0 8px;"></h3>
-        <p id="bookBody" style="margin:0 0 14px;"></p>
-        <button id="bookmarkBtn" class="btn-ghost" type="button">Guardar en marcapáginas</button>
+      <div class="shelf-grid" id="shelfGrid"></div>
+
+      <div class="reader-box" id="readerBox">
+        <span class="chapter-tag" id="readerNum">Tomo I</span>
+        <h3 class="serif" id="readerTitle" style="font-size:1.5rem;">El 15 de noviembre</h3>
+        <div class="reader-quote" id="readerQuote"></div>
+        <div class="reader-note" id="readerNote"></div>
+        <div class="reader-actions">
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-outline" id="prevBookBtn" type="button">Anterior</button>
+            <button class="btn btn-outline" id="nextBookBtn" type="button">Siguiente</button>
+          </div>
+          <button class="btn" id="bookmarkBtn" type="button">Guardar marcapáginas</button>
+        </div>
       </div>
     </section>
 
-    <hr class="divider" />
+    <!-- Capítulo II: Vale de café -->
+    <section id="cafe">
+      <span class="chapter-tag">Capítulo II · Pausa obligatoria</span>
+      <h2>Un café pendiente</h2>
+      <p class="section-desc">Porque las buenas conversaciones (y los buenos libros) siempre van mejor con una taza en la mano.</p>
 
-    <section>
-      <div class="chapter-label">Capítulo II · Vale pendiente</div>
-      <h2>Un café sin prisa</h2>
-      <div class="coupon">
-        <strong>Vale por un café</strong>
-        <p style="margin:8px 0 0; color:var(--muted);">
-          Sin fecha de vencimiento, sin apuro y con la conversación que toque ese día.
-        </p>
+      <button class="coupon-btn" id="couponBtn" type="button">
+        <div class="eyebrow" style="margin-bottom:0.35rem;">Vale especial</div>
+        <div class="serif" style="font-size:1.8rem; font-weight:600; color:var(--text);">Cita para un café · válido solo por un día</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-top:0.35rem;">Toca aquí para canjear</div>
+      </button>
+
+      <div class="coupon-reveal" id="couponReveal">
+        <div class="eyebrow">Plot twist</div>
+        <h3 class="serif" style="font-size:1.7rem; margin-bottom:0.35rem;">Mentira, válido para las veces que desees.</h3>
+        <p style="font-size:0.93rem; color:var(--muted);">Tú dime fecha y hora y yo me encargo del café.</p>
+
+        <div class="form-grid">
+          <div>
+            <label for="coffeeDate">Fecha</label>
+            <input type="date" id="coffeeDate" />
+          </div>
+          <div>
+            <label for="coffeeTime">Hora</label>
+            <input type="time" id="coffeeTime" />
+          </div>
+        </div>
+        <div>
+          <label for="coffeeNote">¿Algún lugar favorito o antojo? (opcional)</label>
+          <input type="text" id="coffeeNote" placeholder="Ej. un café tranquilo para conversar..." />
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="sendCoffeeBtn" type="button">Enviar a Mario</button>
+          <button class="btn btn-outline" id="downloadIcsBtn" type="button">Guardar en calendario (.ics)</button>
+          <button class="btn btn-outline" id="copySummaryBtn" type="button">Copiar resumen</button>
+        </div>
+
+        <div class="status-msg" id="coffeeStatus"></div>
       </div>
     </section>
 
-    <hr class="divider" />
+    <!-- Epílogo -->
+    <section id="epilogo">
+      <span class="chapter-tag">Epílogo</span>
+      <h2>Una nota antes de cerrar</h2>
+      <p class="section-desc">Sin prisas ni presiones, solo unas palabras sinceras.</p>
 
-    <section>
-      <div class="chapter-label">Epílogo</div>
-      <h2>Fin de la primera edición</h2>
-      <p style="margin:0; color:var(--muted);">
-        Hecho con cariño para quedarse guardado.
-      </p>
+      <div class="letter-card">
+        <button class="btn" id="toggleLetterBtn" type="button">Abrir epílogo</button>
+        <div class="letter-body" id="letterBody">
+          <p>Rosmery,</p>
+          <p>Desde que te conocí el 15 de noviembre me ha gustado mucho lo fácil y natural que se siente conversar contigo. Entre bromas de ser <em>twins</em> y charlas a deshora, terminaste siendo una de las partes más bonitas de estos días.</p>
+          <p>Hay personas que pasan por tu rutina sin dejar huella y otras que, sin proponérselo, cambian el tono de la semana. Contigo ha sido fácil hablar de cualquier cosa: desde un detalle sin importancia hasta esas pausas en las que uno se queda pensando un poco más de la cuenta.</p>
+          <p>No hice esta página para presionar nada ni para sonar intenso; la hice porque me nació tener un detalle tranquilo, diferente y que fuera muy tuyo —un rincón donde pudieras elegir color, detenerte en una frase y leer a tu propio ritmo.</p>
+          <p>Si algún día te apetece cambiar la pantalla por una mesa cerca de la ventana, el café sigue pendiente sin fecha de vencimiento. Y si no, igual me alegra que hayas pasado por aquí.</p>
+          <p style="font-style:italic; color:var(--muted);">— Mario</p>
+        </div>
+      </div>
     </section>
-  </main>
 
-  <!-- Ventana modal pequeña con imagen -->
-  <div id="walkModal" class="walk-modal" role="dialog" aria-modal="true" aria-labelledby="walkModalTitle" hidden>
-    <div class="walk-modal__card">
-      <div class="walk-modal__header">
-        <h2 id="walkModalTitle" class="walk-modal__title">Rosmery</h2>
-        <button id="closeWalkModalBtn" class="walk-modal__close" type="button">Cerrar</button>
-      </div>
-      <div class="walk-modal__stage">
-        <img
-          id="walkModalImg"
-          class="walk-modal__img"
-          src="./rosmery-caminando.png"
-          alt="Ilustración de Rosmery leyendo"
-        />
-      </div>
-    </div>
+    <footer>
+      Hecho con calma y café · Edición dedicada a Rosmery
+    </footer>
+  </div>
+
+  <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
+  <div class="bg-walk blend-black" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="auto">
+      <source src="./rosmery-caminando.webm" type="video/webm" />
+    </video>
   </div>
 
   <script>
-    (() => {
-      // Temas
-      const themeButtons = document.querySelectorAll('.theme-btn');
-      themeButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const theme = btn.dataset.theme;
-          document.body.dataset.theme = theme;
-          themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        });
+    const themes = {
+      terracota: { bg: '#fdfaf6', surface: '#ffffff', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
+      salvia:    { bg: '#f6faf7', surface: '#ffffff', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
+      lavanda:   { bg: '#faf8fc', surface: '#ffffff', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
+      rosa:      { bg: '#fcf7f8', surface: '#ffffff', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
+      azul:      { bg: '#f5f8fb', surface: '#ffffff', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
+      noche:     { bg: '#1e1c1a', surface: '#282522', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
+    };
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        const name = btn.dataset.theme;
+        document.body.dataset.theme = name;
+        const t = themes[name];
+        const r = document.documentElement.style;
+        r.setProperty('--bg', t.bg);
+        r.setProperty('--surface', t.surface);
+        r.setProperty('--text', t.text);
+        r.setProperty('--muted', t.muted);
+        r.setProperty('--accent', t.accent);
+        r.setProperty('--accent-soft', t.soft);
+        r.setProperty('--border', t.border);
       });
+    });
 
-      // Audio
-      const FIXED_TRACK_SRC = './Bruno Mars - Just The Way You Are.mp3';
-      const audio = document.getElementById('audioPlayer');
-      const playBtn = document.getElementById('playBtn');
-      const statusEl = document.getElementById('playerStatus');
-      const errorEl = document.getElementById('playerError');
+    const books = [
+      { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
+      { id: 2, num: 'Tomo II', title: 'Twins', quote: '“Qué coincidencia tan curiosa encontrarse con alguien que entiende el mismo ritmo, los mismos códigos y hasta los mismos silencios.”', note: 'Nota al margen: A veces pensar parecido simplifica todo.' },
+      { id: 3, num: 'Tomo III', title: 'Entre páginas', quote: '“Si fueras un libro, serías de esos que uno subraya con cuidado y deja con un marcapáginas para no perder el hilo.”', note: 'Nota al margen: Porque los buenos detalles siempre merecen releerse.' },
+      { id: 4, num: 'Tomo IV', title: 'Sin prisa', quote: '“Lo mejor de conocerte poco a poco es que nada se siente forzado: cada conversación fluye como una página que da gusto pasar.”', note: 'Nota al margen: Leer sin apuro también es una forma de disfrutar.' },
+      { id: 5, num: 'Tomo V', title: 'Aroma a café', quote: '“Algunas charlas merecen pantalla; otras, sin duda, merecen una mesa tranquila y dos tazas calientes.”', note: 'Nota al margen: Ver Capítulo II para más detalles.' },
+      { id: 6, num: 'Tomo VI', title: 'Pequeñas certezas', quote: '“No hace falta prometer grandes historias para saber que coincidir contigo ya fue un acierto.”', note: 'Nota al margen: Así de simple, sin exagerar.' },
+      { id: 7, num: 'Tomo VII', title: 'Tu capítulo', quote: '“Ojalá siempre encuentres un color, una canción y un libro que te hagan sentir en casa.”', note: 'Nota al margen: Y si falta alguna recomendación, el turno es tuyo.' },
+      { id: 8, num: 'Tomo VIII', title: 'Por leer', quote: '“Las mejores historias casi nunca están escritas al principio; se van armando una conversación a la vez.”', note: 'Nota al margen: Continuará...' }
+    ];
 
-      audio.src = FIXED_TRACK_SRC;
+    let currentBookIndex = 0;
+    const savedIds = new Set();
+    let showOnlySaved = false;
 
-      playBtn.addEventListener('click', async () => {
-        errorEl.textContent = '';
-        if (audio.paused) {
-          try {
-            await audio.play();
-            playBtn.textContent = 'Pausar';
-            statusEl.textContent = 'Reproduciendo';
-          } catch (err) {
-            errorEl.textContent = `No se pudo reproducir ${FIXED_TRACK_SRC}.`;
-          }
-        } else {
-          audio.pause();
+    const shelfGrid = document.getElementById('shelfGrid');
+    const savedCount = document.getElementById('savedCount');
+
+    function renderShelf() {
+      const list = showOnlySaved ? books.filter(b => savedIds.has(b.id)) : books;
+      shelfGrid.innerHTML = '';
+      if (list.length === 0) {
+        shelfGrid.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--muted); padding:1rem;">Aún no has guardado ningún marcapáginas.</div>';
+        return;
+      }
+      list.forEach(book => {
+        const idx = books.findIndex(b => b.id === book.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'book-card' + (idx === currentBookIndex ? ' selected' : '');
+        card.innerHTML = `
+          ${savedIds.has(book.id) ? '<span class="bookmark-dot">★</span>' : ''}
+          <span class="book-num">${book.num}</span>
+          <span class="book-title">${book.title}</span>
+        `;
+        card.addEventListener('click', () => {
+          currentBookIndex = idx;
+          renderReader();
+          renderShelf();
+        });
+        shelfGrid.appendChild(card);
+      });
+    }
+
+    function renderReader() {
+      const b = books[currentBookIndex];
+      document.getElementById('readerNum').textContent = b.num;
+      document.getElementById('readerTitle').textContent = b.title;
+      document.getElementById('readerQuote').textContent = b.quote;
+      document.getElementById('readerNote').textContent = b.note;
+      document.getElementById('bookmarkBtn').textContent = savedIds.has(b.id) ? 'Quitar marcapáginas ★' : 'Guardar marcapáginas';
+      savedCount.textContent = savedIds.size;
+    }
+
+    document.getElementById('prevBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex - 1 + books.length) % books.length;
+      renderReader(); renderShelf();
+    });
+    document.getElementById('nextBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex + 1) % books.length;
+      renderReader(); renderShelf();
+    });
+    document.getElementById('bookmarkBtn').addEventListener('click', () => {
+      const id = books[currentBookIndex].id;
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      renderReader(); renderShelf();
+    });
+    document.getElementById('filterAll').addEventListener('click', () => {
+      showOnlySaved = false;
+      document.getElementById('filterAll').classList.add('active');
+      document.getElementById('filterSaved').classList.remove('active');
+      renderShelf();
+    });
+    document.getElementById('filterSaved').addEventListener('click', () => {
+      showOnlySaved = true;
+      document.getElementById('filterSaved').classList.add('active');
+      document.getElementById('filterAll').classList.remove('active');
+      renderShelf();
+    });
+
+    renderReader();
+    renderShelf();
+
+    // Audio fijo: ./musica.mp3
+    const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
+    const customAudio = document.getElementById('customAudio');
+    const playBtn = document.getElementById('playBtn');
+    const audioStatus = document.getElementById('audioStatus');
+    const eqBars = document.getElementById('eqBars');
+
+    customAudio.src = FIXED_TRACK_SRC;
+
+    playBtn.addEventListener('click', () => {
+      if (customAudio.paused) {
+        customAudio.play().then(() => {
+          playBtn.textContent = 'Pausar';
+          audioStatus.textContent = 'Reproduciendo...';
+          eqBars.classList.add('playing');
+        }).catch(() => {
           playBtn.textContent = 'Escuchar';
-          statusEl.textContent = 'Pausada';
-        }
-      });
-
-      audio.addEventListener('ended', () => {
-        playBtn.textContent = 'Escuchar';
-        statusEl.textContent = 'Lista para reproducir';
-      });
-
-      // Estante de 8 tomos
-      const books = [
-        { title: 'Tomo I', body: 'A veces las mejores historias empiezan con una página sencilla.' },
-        { title: 'Tomo II', body: 'Hay detalles que no necesitan ruido para quedarse.' },
-        { title: 'Tomo III', body: 'Leer despacio también es una forma de cuidar el día.' },
-        { title: 'Tomo IV', body: 'Un buen café mejora casi cualquier tarde.' },
-        { title: 'Tomo V', body: 'No todo tiene que tener prisa para tener sentido.' },
-        { title: 'Tomo VI', body: 'Cada color cambia el ánimo con el que miras lo mismo.' },
-        { title: 'Tomo VII', body: 'Guardar lo bonito es parte del plan.' },
-        { title: 'Tomo VIII', body: 'Siempre queda espacio para un capítulo más.' }
-      ];
-
-      const shelf = document.getElementById('shelf');
-      const reader = document.getElementById('bookReader');
-      const bookTitle = document.getElementById('bookTitle');
-      const bookBody = document.getElementById('bookBody');
-      const bookmarkBtn = document.getElementById('bookmarkBtn');
-      let activeBook = null;
-
-      books.forEach((book, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'book';
-        btn.type = 'button';
-        btn.innerHTML = `<strong>${book.title}</strong><div style="color:var(--muted); font-size:0.88rem; margin-top:6px;">Abrir tomo</div>`;
-        btn.addEventListener('click', () => {
-          activeBook = idx;
-          bookTitle.textContent = book.title;
-          bookBody.textContent = book.body;
-          const saved = localStorage.getItem('rosmery_bookmark') === String(idx);
-          bookmarkBtn.textContent = saved ? 'Guardado en marcapáginas' : 'Guardar en marcapáginas';
-          reader.hidden = false;
+          audioStatus.textContent = 'No se pudo cargar musica.mp3';
+          eqBars.classList.remove('playing');
         });
-        shelf.appendChild(btn);
-      });
-
-      bookmarkBtn.addEventListener('click', () => {
-        if (activeBook === null) return;
-        localStorage.setItem('rosmery_bookmark', String(activeBook));
-        bookmarkBtn.textContent = 'Guardado en marcapáginas';
-      });
-
-      // Modal con imagen
-      const openWalkBtn = document.getElementById('openWalkModalBtn');
-      const closeWalkBtn = document.getElementById('closeWalkModalBtn');
-      const walkModal = document.getElementById('walkModal');
-
-      function openWalkModal() {
-        walkModal.hidden = false;
-        walkModal.classList.add('is-open');
+      } else {
+        customAudio.pause();
+        playBtn.textContent = 'Escuchar';
+        audioStatus.textContent = 'En pausa';
+        eqBars.classList.remove('playing');
       }
+    });
 
-      function closeWalkModal() {
-        walkModal.classList.remove('is-open');
-        walkModal.hidden = true;
-      }
+    customAudio.addEventListener('error', () => {
+      playBtn.textContent = 'Escuchar';
+      audioStatus.textContent = 'No se encontró musica.mp3 en la raíz';
+      eqBars.classList.remove('playing');
+    });
 
-      openWalkBtn.addEventListener('click', openWalkModal);
-      closeWalkBtn.addEventListener('click', closeWalkModal);
+    // Vale de café
+    const couponReveal = document.getElementById('couponReveal');
+    const coffeeStatus = document.getElementById('coffeeStatus');
+    document.getElementById('couponBtn').addEventListener('click', () => {
+      couponReveal.classList.toggle('open');
+    });
 
-      walkModal.addEventListener('click', (e) => {
-        if (e.target === walkModal) closeWalkModal();
+    function buildSummary() {
+      const date = document.getElementById('coffeeDate').value || 'por definir';
+      const time = document.getElementById('coffeeTime').value || 'por definir';
+      const note = document.getElementById('coffeeNote').value.trim();
+      return `Vale de café (Para Rosmery) · Fecha: ${date} · Hora: ${time}${note ? ' · Nota: ' + note : ''}`;
+    }
+
+    document.getElementById('sendCoffeeBtn').addEventListener('click', () => {
+      coffeeStatus.textContent = 'Listo: ' + buildSummary() + ' (compártelo con Mario o guarda el .ics).';
+      coffeeStatus.classList.add('show');
+    });
+
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = buildSummary();
+      navigator.clipboard?.writeText(text).then(() => {
+        coffeeStatus.textContent = 'Resumen copiado al portapapeles.';
+        coffeeStatus.classList.add('show');
+      }).catch(() => {
+        coffeeStatus.textContent = text;
+        coffeeStatus.classList.add('show');
       });
+    });
 
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !walkModal.hidden) closeWalkModal();
-      });
-    })();
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const dateVal = document.getElementById('coffeeDate').value;
+      const timeVal = document.getElementById('coffeeTime').value || '16:00';
+      const base = dateVal ? dateVal.replace(/-/g, '') : '20261228';
+      const start = `${base}T${timeVal.replace(':', '')}00`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'SUMMARY:Café pendiente · Para Rosmery',
+        `DTSTART:${start}`,
+        `DESCRIPTION:${buildSummary()}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cafe-rosmery.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Epílogo
+    document.getElementById('toggleLetterBtn').addEventListener('click', () => {
+      const body = document.getElementById('letterBody');
+      const open = body.classList.toggle('open');
+      document.getElementById('toggleLetterBtn').textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
+    });
+
+    // Partículas suaves
+    const particles = document.getElementById('bgParticles');
+    for (let i = 0; i < 12; i++) {
+      const p = document.createElement('span');
+      p.className = 'particle';
+      const size = 4 + Math.random() * 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (12 + Math.random() * 14) + 's';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      particles.appendChild(p);
+    }
   </script>
 </body>
 </html>
