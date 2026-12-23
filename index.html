@@ -18,7 +18,6 @@
       --accent: #b07d62;
       --accent-soft: #f2e8e2;
       --border: #e6ddd5;
-      --video-blend: multiply;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -388,31 +387,8 @@
       50% { height: 16px; }
     }
 
-    .bg-walk {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-      mix-blend-mode: var(--video-blend);
-    }
-    .bg-walk video {
-      width: min(90vw, 820px);
-      height: auto;
-      opacity: 0.18;
-      will-change: transform, opacity;
-      animation: rosmery-paso-centro 12s linear infinite;
-    }
-    @keyframes rosmery-paso-centro {
-      0% { transform: translateX(65vw) scale(0.96); opacity: 0; }
-      12% { opacity: 0.18; }
-      78% { transform: translateX(0) scale(1.16); opacity: 0.18; }
-      100% { transform: translateX(-4vw) scale(1.22); opacity: 0; }
-    }
     @media (prefers-reduced-motion: reduce) {
-      .bg-walk video, .particle, header > * { animation: none !important; }
+      .particle, header > * { animation: none !important; }
     }
   </style>
 </head>
@@ -549,21 +525,16 @@
   </div>
 
   <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
-  <div class="bg-walk" aria-hidden="true">
-    <video autoplay loop muted playsinline preload="metadata">
-      <source src="./rosmery-caminando.webm" type="video/webm" />
-    </video>
-  </div>
 
   <script>
     const STORAGE_KEY = 'rosmery_edicion_v1';
     const themes = {
-      terracota: { bg: '#fdfaf6', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5', blend: 'multiply' },
-      salvia:    { bg: '#f6faf7', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7', blend: 'multiply' },
-      lavanda:   { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8', blend: 'multiply' },
-      rosa:      { bg: '#fcf7f8', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9', blend: 'multiply' },
-      azul:      { bg: '#f5f8fb', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8', blend: 'multiply' },
-      noche:     { bg: '#1e1c1a', surface: '#282522', nav: 'rgba(40,37,34,0.90)', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732', blend: 'screen' }
+      terracota: { bg: '#fdfaf6', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
+      salvia:    { bg: '#f6faf7', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
+      lavanda:   { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
+      rosa:      { bg: '#fcf7f8', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
+      azul:      { bg: '#f5f8fb', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
+      noche:     { bg: '#1e1c1a', surface: '#282522', nav: 'rgba(40,37,34,0.90)', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
     };
 
     const books = [
@@ -608,7 +579,6 @@
       r.setProperty('--accent', t.accent);
       r.setProperty('--accent-soft', t.soft);
       r.setProperty('--border', t.border);
-      r.setProperty('--video-blend', t.blend);
 
       document.querySelectorAll('.swatch').forEach(btn => {
         const active = btn.dataset.theme === name;
