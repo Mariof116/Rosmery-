@@ -476,21 +476,22 @@
 
     /* Video de Rosmery: de la derecha al centro y desvaneciendo (12s) */
     .bg-walk {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 20;
-    }
-   
-    .bg-walk video {
-      width: min(75vw, 620px);
-      height: auto;
-      will-change: transform, opacity;
-      animation: rosmery-paso-centro 12s linear infinite;
-    }
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.bg-walk video {
+  width: min(90vw, 820px);
+  height: auto;
+  opacity: 1;
+  will-change: transform, opacity;
+  animation: rosmery-paso-centro 12s linear infinite;
+}
     @keyframes rosmery-paso-centro {
       0% {
         transform: translateX(65vw) scale(0.96);
