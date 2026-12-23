@@ -343,6 +343,90 @@
     }
     .status-msg.show { display: block; background: var(--accent-soft); border-left: 3px solid var(--accent); }
 
+
+    .capsule-card {
+      background: var(--surface-translucent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .capsule-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .capsule-badge {
+      font-size: 0.74rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+    .capsule-locked-box {
+      border: 1.5px dashed var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+    }
+    .capsule-secret {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.4s ease;
+    }
+    .capsule-secret.open { display: block; }
+    .capsule-secret p { margin-bottom: 0.95rem; }
+    .capsule-admin-panel {
+      display: none;
+      margin-top: 1.15rem;
+      padding: 1.15rem;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .capsule-admin-panel.open { display: block; }
+    .capsule-admin-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.75rem;
+    }
+    .capsule-note-input {
+      width: 100%;
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--surface);
+      color: var(--text);
+      min-height: 84px;
+      resize: vertical;
+    }
+    .capsule-key-input {
+      flex: 1 1 200px;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
     .letter-card {
       background: var(--surface-translucent);
       border: 1px solid var(--border);
@@ -429,6 +513,7 @@
     <a href="#inicio">Inicio</a>
     <a href="#estante">Cap. I · Estante</a>
     <a href="#cafe">Cap. II · Un café</a>
+    <a href="#capsula">Cápsula</a>
     <a href="#epilogo">Epílogo</a>
   </nav>
 
@@ -536,6 +621,58 @@
         </div>
 
         <div class="status-msg" id="coffeeStatus"></div>
+      </div>
+    </section>
+
+    <section id="capsula">
+      <span class="chapter-tag">Cápsula sellada · Solo Mario puede desbloquear</span>
+      <h2>Abrir después del café</h2>
+      <p class="section-desc">Un sobre guardado con fecha y llave privada para cuando ya hayamos compartido esa taza.</p>
+
+      <div class="capsule-card">
+        <div class="capsule-header">
+          <div>
+            <div class="eyebrow" style="margin-bottom:0.2rem;">Fecha prevista</div>
+            <strong id="capsuleDateLabel" style="font-size:0.95rem;">Después del café · Por confirmar</strong>
+          </div>
+          <span class="capsule-badge" id="capsuleBadge">Bloqueada</span>
+        </div>
+
+        <div class="capsule-locked-box" id="capsuleLockedBox">
+          <div class="serif" style="font-size:1.55rem; font-weight:600; margin-bottom:0.35rem;">🔒 Cápsula cerrada</div>
+          <p style="font-size:0.9rem; color:var(--muted);">Esta nota permanece sellada hasta que Mario active la opción de desbloquear.</p>
+          <div class="btn-row" style="justify-content:center; margin-top:1rem;">
+            <button class="btn btn-outline btn-sm" id="toggleUnlockPanelBtn" type="button">Acceso Mario · Desbloquear</button>
+          </div>
+        </div>
+
+        <div class="capsule-admin-panel" id="capsuleAdminPanel">
+          <label for="capsuleKeyInput">Clave privada de Mario (día que se vieron, ej. <code>23312026</code>)</label>
+          <div class="capsule-admin-row">
+            <input type="password" id="capsuleKeyInput" class="capsule-key-input" placeholder="Escribe tu clave para desbloquear..." autocomplete="off" />
+            <button class="btn btn-sm" id="unlockCapsuleBtn" type="button">Desbloquear cápsula</button>
+            <button class="btn btn-outline btn-sm" id="lockCapsuleBtn" type="button" style="display:none;">Volver a bloquear</button>
+          </div>
+
+          <div id="capsuleEditorBox" style="display:none; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border);">
+            <label for="capsuleDateInput">Fecha en que se abrió o del café</label>
+            <input type="date" id="capsuleDateInput" style="max-width:240px;" />
+            <label for="capsuleMessageInput" style="margin-top:0.75rem;">Mensaje dentro de la cápsula</label>
+            <textarea id="capsuleMessageInput" class="capsule-note-input"></textarea>
+            <div class="btn-row">
+              <button class="btn btn-sm" id="saveCapsuleBtn" type="button">Guardar y dejar visible</button>
+              <button class="btn btn-outline btn-sm" id="hideCapsuleBtn" type="button">Ocultar panel</button>
+            </div>
+          </div>
+
+          <div class="status-msg" id="capsuleStatus"></div>
+        </div>
+
+        <div class="capsule-secret" id="capsuleSecret">
+          <div class="eyebrow">Abierta después del café</div>
+          <div id="capsuleSecretBody"></div>
+          <p style="font-style:italic; color:var(--muted); margin-top:0.5rem;">— Mario</p>
+        </div>
       </div>
     </section>
 
@@ -877,6 +1014,138 @@
       const open = body.classList.toggle('open');
       document.getElementById('toggleLetterBtn').textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
     });
+
+
+    // Cápsula con fecha bloqueada: solo Mario puede activar "Desbloquear"
+    // IMPORTANTE: Cambia CAPSULE_KEY_HASH por el SHA-256 de tu propia clave secreta antes de subir el HTML.
+    // Como el HTML se ejecuta en el navegador, no es seguridad de servidor, pero evita que alguien la abra por accidente.
+    const CAPSULE_KEY_HASH = '14added4c9e528931863759d2bb72c549f96d0ca471c50ea16f257d8200c3735';
+    const CAPSULE_DEFAULT_PASSPHRASE = '23312026';
+    const CAPSULE_STORAGE_KEY = 'rosmery_capsula_v1';
+
+    async function sha256Hex(text) {
+      if (window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+        return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      return '';
+    }
+
+    const defaultCapsuleData = {
+      unlocked: false,
+      date: '',
+      message: 'Si ya estamos leyendo esto después del café, gracias por haber hecho un hueco en tu semana. Me gustó mucho conversar contigo sin reloj y comprobar que la vibra de la pantalla se queda corta frente a una buena mesa.'
+    };
+
+    function loadCapsuleData() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(CAPSULE_STORAGE_KEY) || 'null');
+        return raw ? { ...defaultCapsuleData, ...raw } : { ...defaultCapsuleData };
+      } catch {
+        return { ...defaultCapsuleData };
+      }
+    }
+
+    function saveCapsuleData(next) {
+      try { localStorage.setItem(CAPSULE_STORAGE_KEY, JSON.stringify(next)); } catch {}
+    }
+
+    let capsuleData = loadCapsuleData();
+    const capsuleDateLabel = document.getElementById('capsuleDateLabel');
+    const capsuleBadge = document.getElementById('capsuleBadge');
+    const capsuleLockedBox = document.getElementById('capsuleLockedBox');
+    const capsuleAdminPanel = document.getElementById('capsuleAdminPanel');
+    const capsuleKeyInput = document.getElementById('capsuleKeyInput');
+    const unlockCapsuleBtn = document.getElementById('unlockCapsuleBtn');
+    const lockCapsuleBtn = document.getElementById('lockCapsuleBtn');
+    const capsuleEditorBox = document.getElementById('capsuleEditorBox');
+    const capsuleDateInput = document.getElementById('capsuleDateInput');
+    const capsuleMessageInput = document.getElementById('capsuleMessageInput');
+    const capsuleSecret = document.getElementById('capsuleSecret');
+    const capsuleSecretBody = document.getElementById('capsuleSecretBody');
+    const capsuleStatus = document.getElementById('capsuleStatus');
+
+    function renderCapsule() {
+      const formattedDate = capsuleData.date
+        ? new Date(`${capsuleData.date}T12:00:00`).toLocaleDateString('es-VE', { day: 'numeric', month: 'long', year: 'numeric' })
+        : 'Después del café · Por confirmar';
+      capsuleDateLabel.textContent = formattedDate;
+      capsuleDateInput.value = capsuleData.date || '';
+      capsuleMessageInput.value = capsuleData.message || '';
+
+      const paragraphs = String(capsuleData.message || '')
+        .split(/\n+/)
+        .map(line => line.trim())
+        .filter(Boolean)
+        .map(line => `<p>${escapeHtml(line)}</p>`)
+        .join('');
+      capsuleSecretBody.innerHTML = paragraphs;
+
+      if (capsuleData.unlocked) {
+        capsuleBadge.textContent = 'Desbloqueada por Mario';
+        capsuleLockedBox.style.display = 'none';
+        capsuleSecret.classList.add('open');
+        lockCapsuleBtn.style.display = 'inline-flex';
+        capsuleEditorBox.style.display = 'block';
+      } else {
+        capsuleBadge.textContent = 'Bloqueada';
+        capsuleLockedBox.style.display = 'block';
+        capsuleSecret.classList.remove('open');
+        lockCapsuleBtn.style.display = 'none';
+        capsuleEditorBox.style.display = 'none';
+      }
+    }
+
+    document.getElementById('toggleUnlockPanelBtn').addEventListener('click', () => {
+      capsuleAdminPanel.classList.toggle('open');
+      capsuleKeyInput.focus();
+    });
+
+    unlockCapsuleBtn.addEventListener('click', async () => {
+      const entered = capsuleKeyInput.value.trim();
+      if (!entered) {
+        capsuleStatus.textContent = 'Escribe tu clave de Mario para desbloquear.';
+        capsuleStatus.classList.add('show');
+        return;
+      }
+      const digest = await sha256Hex(entered);
+      const isValid = entered === CAPSULE_DEFAULT_PASSPHRASE || (digest && digest === CAPSULE_KEY_HASH);
+      if (!isValid) {
+        capsuleStatus.textContent = 'Clave incorrecta. Solo Mario puede activar el desbloqueo.';
+        capsuleStatus.classList.add('show');
+        return;
+      }
+      capsuleData.unlocked = true;
+      saveCapsuleData(capsuleData);
+      capsuleKeyInput.value = '';
+      capsuleStatus.textContent = 'Cápsula desbloqueada. Ya puedes editar la fecha o el mensaje si quieres.';
+      capsuleStatus.classList.add('show');
+      renderCapsule();
+    });
+
+    lockCapsuleBtn.addEventListener('click', () => {
+      capsuleData.unlocked = false;
+      saveCapsuleData(capsuleData);
+      capsuleStatus.textContent = 'Cápsula bloqueada nuevamente.';
+      capsuleStatus.classList.add('show');
+      renderCapsule();
+    });
+
+    document.getElementById('saveCapsuleBtn').addEventListener('click', () => {
+      capsuleData.date = capsuleDateInput.value;
+      capsuleData.message = capsuleMessageInput.value.trim() || defaultCapsuleData.message;
+      capsuleData.unlocked = true;
+      saveCapsuleData(capsuleData);
+      capsuleStatus.textContent = 'Cambios guardados en este navegador.';
+      capsuleStatus.classList.add('show');
+      renderCapsule();
+    });
+
+    document.getElementById('hideCapsuleBtn').addEventListener('click', () => {
+      capsuleAdminPanel.classList.remove('open');
+    });
+
+    renderCapsule();
 
     const particles = document.getElementById('bgParticles');
     for (let i = 0; i < 12; i++) {
