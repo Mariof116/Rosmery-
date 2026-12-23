@@ -170,8 +170,9 @@
       justify-content: center;
       gap: 0.35rem;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn:active { transform: scale(0.97); }
+    .btn:hover:not(:disabled) { opacity: 0.92; }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.78rem; }
     .btn-outline {
       background: transparent;
@@ -390,7 +391,6 @@
       50% { height: 16px; }
     }
 
-    /* Ilustración de Rosmery en la esquina inferior derecha */
     .corner-rosmery {
       position: fixed;
       right: 16px;
@@ -410,17 +410,14 @@
       border-radius: 18px;
       filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
     }
-   @media (max-width: 600px) {
-  body {
-    padding-bottom: calc(11.5rem + env(safe-area-inset-bottom));
-  }
-
-  .corner-rosmery {
-    width: 78px;
-    right: calc(10px + env(safe-area-inset-right));
-    bottom: calc(10px + env(safe-area-inset-bottom));
-  }
-}
+    @media (max-width: 600px) {
+      body { padding-bottom: calc(11.5rem + env(safe-area-inset-bottom)); }
+      .corner-rosmery {
+        width: 78px;
+        right: calc(10px + env(safe-area-inset-right));
+        bottom: calc(10px + env(safe-area-inset-bottom));
+      }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .particle, header > * { animation: none !important; }
@@ -533,7 +530,7 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn" id="sendCoffeeBtn" type="button">Preparar mensaje</button>
+          <button class="btn" id="sendCoffeeBtn" type="button">Enviar a mi correo</button>
           <button class="btn btn-outline" id="downloadIcsBtn" type="button">Guardar en calendario (.ics)</button>
           <button class="btn btn-outline" id="copySummaryBtn" type="button">Copiar resumen</button>
         </div>
@@ -572,6 +569,9 @@
 
   <script>
     const STORAGE_KEY = 'rosmery_edicion_v2';
+    const COFFEE_EMAIL = 'mariofernan140@gmail.com';
+    const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${COFFEE_EMAIL}`;
+
     const themes = {
       lila:      { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(250,248,252,0.90)', text: '#2a2433', muted: '#685f75', accent: '#8b6fb0', soft: '#ede8f2', border: '#dfd7e8' },
       lavanda:   { bg: '#f7f4fb', surface: '#ffffff', nav: 'rgba(247,244,251,0.90)', text: '#2d2638', muted: '#6d627d', accent: '#a28cc2', soft: '#eae4f5', border: '#dad0ea' },
@@ -581,12 +581,11 @@
       noche:     { bg: '#1e1b24', surface: '#292531', nav: 'rgba(41,37,49,0.92)', text: '#f3eff8', muted: '#b8aec9', accent: '#c3a6eb', soft: '#363042', border: '#413a50' }
     };
 
-    // Cambia los nombres/archivos de las pistas 2 y 3 por los MP3 que subas junto al HTML
     const PLAYLIST = [
-  { title: 'Bruno Mars - Just The Way You Are', src: './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3' },
-  { title: "NF - You're Special", src: './NF%20-%20You%27re%20Special.mp3' },
-  { title: 'Adele - Set Fire to the Rain', src: './Set%20Fire%20to%20the%20Rain.mp3' }
-];
+      { title: 'Bruno Mars - Just The Way You Are', src: './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3' },
+      { title: "NF - You're Special", src: './NF%20-%20You%27re%20Special.mp3' },
+      { title: 'Adele - Set Fire to the Rain', src: './Set%20Fire%20to%20the%20Rain.mp3' }
+    ];
 
     const books = [
       { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
@@ -717,7 +716,6 @@
     renderReader();
     renderShelf();
 
-    // Playlist de 3 canciones con controles Anterior / Siguiente
     const customAudio = document.getElementById('customAudio');
     const playBtn = document.getElementById('playBtn');
     const prevTrackBtn = document.getElementById('prevTrackBtn');
@@ -777,7 +775,12 @@
 
     const couponReveal = document.getElementById('couponReveal');
     const coffeeStatus = document.getElementById('coffeeStatus');
+    const sendCoffeeBtn = document.getElementById('sendCoffeeBtn');
     document.getElementById('couponBtn').addEventListener('click', () => couponReveal.classList.toggle('open'));
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
 
     function buildSummary() {
       const date = document.getElementById('coffeeDate').value || 'por definir';
@@ -786,11 +789,48 @@
       return `Vale de café (Para Rosmery) · Fecha: ${date} · Hora: ${time}${note ? ' · Nota: ' + note : ''}`;
     }
 
-    document.getElementById('sendCoffeeBtn').addEventListener('click', () => {
+    sendCoffeeBtn.addEventListener('click', async () => {
+      const date = document.getElementById('coffeeDate').value;
+      const time = document.getElementById('coffeeTime').value;
+      const note = document.getElementById('coffeeNote').value.trim();
+
+      if (!date || !time) {
+        coffeeStatus.textContent = 'Elige primero una fecha y una hora para enviar la cita.';
+        coffeeStatus.classList.add('show');
+        return;
+      }
+
       const summary = buildSummary();
+      const mailtoHref = `mailto:${COFFEE_EMAIL}?subject=${encodeURIComponent('Cita para un café · Para Rosmery')}&body=${encodeURIComponent(summary)}`;
       const waUrl = `https://wa.me/?text=${encodeURIComponent(summary)}`;
-      coffeeStatus.innerHTML = `${summary} · <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Abrir en WhatsApp</a>`;
+
+      sendCoffeeBtn.disabled = true;
+      coffeeStatus.textContent = 'Enviando cita a tu correo…';
       coffeeStatus.classList.add('show');
+
+      try {
+        const res = await fetch(FORMSUBMIT_AJAX_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: '¡Rosmery canjeó el vale de café!',
+            Fecha: date,
+            Hora: time,
+            Lugar_o_nota: note || 'Sin nota adicional',
+            Tema_actual: currentTheme,
+            Resumen: summary
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || String(data.success) !== 'true') {
+          throw new Error('formsubmit_failed');
+        }
+        coffeeStatus.innerHTML = `¡Listo! La cita se envió a <strong>${escapeHtml(COFFEE_EMAIL)}</strong>. Si es la primera vez que usas FormSubmit, revisa tu bandeja (y spam) para confirmar el formulario.`;
+      } catch {
+        coffeeStatus.innerHTML = `No se pudo enviar automáticamente desde el navegador. <a href="${mailtoHref}" style="color:var(--accent);font-weight:500;">Abrir correo</a> · <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Abrir WhatsApp</a>`;
+      } finally {
+        sendCoffeeBtn.disabled = false;
+      }
     });
 
     document.getElementById('copySummaryBtn').addEventListener('click', () => {
