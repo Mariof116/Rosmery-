@@ -9,15 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #fdfaf6;
+      --bg: #faf8fc;
       --surface: #ffffff;
       --surface-translucent: rgba(255, 255, 255, 0.86);
       --nav-bg: rgba(255, 255, 255, 0.88);
-      --text: #2c2825;
-      --muted: #6e655e;
-      --accent: #b07d62;
-      --accent-soft: #f2e8e2;
-      --border: #e6ddd5;
+      --text: #2a2433;
+      --muted: #685f75;
+      --accent: #8b6fb0;
+      --accent-soft: #ede8f2;
+      --border: #dfd7e8;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -131,7 +131,7 @@
 
     .audio-card {
       margin: 2rem auto 0;
-      max-width: 480px;
+      max-width: 520px;
       background: var(--surface-translucent);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -146,11 +146,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
-    .audio-info { text-align: left; }
+    .audio-info { text-align: left; flex: 1 1 210px; min-width: 0; }
     .audio-title { font-size: 0.88rem; font-weight: 500; }
     .audio-sub { font-size: 0.75rem; color: var(--muted); }
+    .audio-controls { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .btn {
       background: var(--accent);
       color: #fff;
@@ -170,6 +172,7 @@
     }
     .btn:hover { opacity: 0.92; }
     .btn:active { transform: scale(0.97); }
+    .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.78rem; }
     .btn-outline {
       background: transparent;
       color: var(--accent);
@@ -402,7 +405,7 @@
     }
     body[data-theme="noche"] .corner-rosmery {
       mix-blend-mode: normal;
-      background: rgba(253, 250, 246, 0.92);
+      background: rgba(250, 248, 252, 0.92);
       padding: 6px;
       border-radius: 18px;
       filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
@@ -435,13 +438,13 @@
       <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
 
       <div class="palette-picker">
-        <span class="palette-label">Como aún no sé cuál es tu color favorito, elige el de esta página:</span>
+        <span class="palette-label">Dedicado en lila (su favorito) · o cambia el tono de la página:</span>
         <div class="swatches" id="swatches" role="group" aria-label="Paleta de colores">
-          <button class="swatch active" data-theme="terracota" style="background:#b07d62" aria-label="Terracota cálido" aria-pressed="true"></button>
+          <button class="swatch active" data-theme="lila" style="background:#8b6fb0" aria-label="Lila favorito" aria-pressed="true"></button>
+          <button class="swatch" data-theme="lavanda" style="background:#a28cc2" aria-label="Lavanda suave" aria-pressed="false"></button>
+          <button class="swatch" data-theme="terracota" style="background:#b07d62" aria-label="Terracota cálido" aria-pressed="false"></button>
           <button class="swatch" data-theme="salvia" style="background:#6d8471" aria-label="Verde salvia" aria-pressed="false"></button>
-          <button class="swatch" data-theme="lavanda" style="background:#7d6b91" aria-label="Lavanda suave" aria-pressed="false"></button>
           <button class="swatch" data-theme="rosa" style="background:#b57380" aria-label="Rosa antiguo" aria-pressed="false"></button>
-          <button class="swatch" data-theme="azul" style="background:#5b748c" aria-label="Azul lectura" aria-pressed="false"></button>
           <button class="swatch" data-theme="noche" style="background:#2b2826" aria-label="Tinta nocturna" aria-pressed="false"></button>
         </div>
       </div>
@@ -453,11 +456,15 @@
               <span id="audioTrackName">Bruno Mars - Just The Way You Are</span>
               <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
             </div>
-            <div class="audio-sub" id="audioStatus">Lista para reproducir</div>
+            <div class="audio-sub" id="audioStatus">Pista 1 de 3 · Lista para reproducir</div>
           </div>
-          <button class="btn" id="playBtn" type="button">Escuchar</button>
+          <div class="audio-controls">
+            <button class="btn btn-outline btn-sm" id="prevTrackBtn" type="button" aria-label="Canción anterior">Anterior</button>
+            <button class="btn btn-sm" id="playBtn" type="button">Escuchar</button>
+            <button class="btn btn-outline btn-sm" id="nextTrackBtn" type="button" aria-label="Siguiente canción">Siguiente</button>
+          </div>
         </div>
-        <audio id="customAudio" preload="metadata" loop style="display:none;"></audio>
+        <audio id="customAudio" preload="metadata" style="display:none;"></audio>
       </div>
     </header>
 
@@ -560,15 +567,22 @@
   />
 
   <script>
-    const STORAGE_KEY = 'rosmery_edicion_v1';
+    const STORAGE_KEY = 'rosmery_edicion_v2';
     const themes = {
+      lila:      { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(250,248,252,0.90)', text: '#2a2433', muted: '#685f75', accent: '#8b6fb0', soft: '#ede8f2', border: '#dfd7e8' },
+      lavanda:   { bg: '#f7f4fb', surface: '#ffffff', nav: 'rgba(247,244,251,0.90)', text: '#2d2638', muted: '#6d627d', accent: '#a28cc2', soft: '#eae4f5', border: '#dad0ea' },
       terracota: { bg: '#fdfaf6', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
       salvia:    { bg: '#f6faf7', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
-      lavanda:   { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
       rosa:      { bg: '#fcf7f8', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
-      azul:      { bg: '#f5f8fb', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
-      noche:     { bg: '#1e1c1a', surface: '#282522', nav: 'rgba(40,37,34,0.90)', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
+      noche:     { bg: '#1e1b24', surface: '#292531', nav: 'rgba(41,37,49,0.92)', text: '#f3eff8', muted: '#b8aec9', accent: '#c3a6eb', soft: '#363042', border: '#413a50' }
     };
+
+    // Cambia los nombres/archivos de las pistas 2 y 3 por los MP3 que subas junto al HTML
+    const PLAYLIST = [
+      { title: 'Bruno Mars - Just The Way You Are', src: './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3' },
+      { title: 'Canción 2 (edita el nombre)', src: './cancion-2.mp3' },
+      { title: 'Canción 3 (edita el nombre)', src: './cancion-3.mp3' }
+    ];
 
     const books = [
       { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
@@ -593,19 +607,20 @@
     }
 
     const initialState = loadState();
-    let currentTheme = themes[initialState.theme] ? initialState.theme : 'terracota';
+    let currentTheme = themes[initialState.theme] ? initialState.theme : 'lila';
     let currentBookIndex = Number.isInteger(initialState.bookIndex) && books[initialState.bookIndex] ? initialState.bookIndex : 0;
+    let currentTrackIndex = Number.isInteger(initialState.trackIndex) && PLAYLIST[initialState.trackIndex] ? initialState.trackIndex : 0;
     const savedIds = new Set(Array.isArray(initialState.savedIds) ? initialState.savedIds : []);
     let showOnlySaved = false;
 
     function applyTheme(name) {
-      const t = themes[name] || themes.terracota;
+      const t = themes[name] || themes.lila;
       currentTheme = name;
       document.body.dataset.theme = name;
       const r = document.documentElement.style;
       r.setProperty('--bg', t.bg);
       r.setProperty('--surface', t.surface);
-      r.setProperty('--surface-translucent', name === 'noche' ? 'rgba(40, 37, 34, 0.88)' : 'rgba(255, 255, 255, 0.86)');
+      r.setProperty('--surface-translucent', name === 'noche' ? 'rgba(41, 37, 49, 0.88)' : 'rgba(255, 255, 255, 0.86)');
       r.setProperty('--nav-bg', t.nav);
       r.setProperty('--text', t.text);
       r.setProperty('--muted', t.muted);
@@ -698,32 +713,63 @@
     renderReader();
     renderShelf();
 
-    // Ajusta este nombre si tu archivo se llama musica.mp3
-    const FIXED_TRACK_SRC = './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3';
+    // Playlist de 3 canciones con controles Anterior / Siguiente
     const customAudio = document.getElementById('customAudio');
     const playBtn = document.getElementById('playBtn');
+    const prevTrackBtn = document.getElementById('prevTrackBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const audioTrackName = document.getElementById('audioTrackName');
     const audioStatus = document.getElementById('audioStatus');
     const eqBars = document.getElementById('eqBars');
-    customAudio.src = FIXED_TRACK_SRC;
+
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = (index + PLAYLIST.length) % PLAYLIST.length;
+      const track = PLAYLIST[currentTrackIndex];
+      customAudio.src = track.src;
+      audioTrackName.textContent = track.title;
+      audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Lista para reproducir`;
+      saveState({ trackIndex: currentTrackIndex });
+
+      if (autoPlay) {
+        customAudio.play().then(() => {
+          playBtn.textContent = 'Pausar';
+          audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Reproduciendo...`;
+          eqBars.classList.add('playing');
+        }).catch(() => {
+          playBtn.textContent = 'Escuchar';
+          audioStatus.textContent = `No se pudo cargar ${track.src.replace('./', '')}`;
+          eqBars.classList.remove('playing');
+        });
+      } else {
+        playBtn.textContent = 'Escuchar';
+        eqBars.classList.remove('playing');
+      }
+    }
+
+    loadTrack(currentTrackIndex, false);
 
     playBtn.addEventListener('click', () => {
       if (customAudio.paused) {
         customAudio.play().then(() => {
           playBtn.textContent = 'Pausar';
-          audioStatus.textContent = 'Reproduciendo...';
+          audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Reproduciendo...`;
           eqBars.classList.add('playing');
         }).catch(() => {
           playBtn.textContent = 'Escuchar';
-          audioStatus.textContent = 'No se pudo reproducir el archivo de audio';
+          audioStatus.textContent = `No se pudo reproducir ${PLAYLIST[currentTrackIndex].src.replace('./', '')}`;
           eqBars.classList.remove('playing');
         });
       } else {
         customAudio.pause();
         playBtn.textContent = 'Escuchar';
-        audioStatus.textContent = 'En pausa';
+        audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · En pausa`;
         eqBars.classList.remove('playing');
       }
     });
+
+    prevTrackBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1, !customAudio.paused));
+    nextTrackBtn.addEventListener('click', () => loadTrack(currentTrackIndex + 1, !customAudio.paused));
+    customAudio.addEventListener('ended', () => loadTrack(currentTrackIndex + 1, true));
 
     const couponReveal = document.getElementById('couponReveal');
     const coffeeStatus = document.getElementById('coffeeStatus');
