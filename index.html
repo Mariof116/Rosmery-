@@ -343,7 +343,6 @@
     }
     .status-msg.show { display: block; background: var(--accent-soft); border-left: 3px solid var(--accent); }
 
-
     .capsule-card {
       background: var(--surface-translucent);
       border: 1px solid var(--border);
@@ -962,7 +961,7 @@
         if (!res.ok || String(data.success) !== 'true') {
           throw new Error('formsubmit_failed');
         }
-        coffeeStatus.innerHTML = `¡Listo! La cita se envió a <strong>${escapeHtml(COFFEE_EMAIL)}</strong>. Si es la primera vez que usas FormSubmit, revisa tu bandeja (y spam) para confirmar el formulario.`;
+        coffeeStatus.textContent = 'Listo, enviado a Mario';
       } catch {
         coffeeStatus.innerHTML = `No se pudo enviar automáticamente desde el navegador. <a href="${mailtoHref}" style="color:var(--accent);font-weight:500;">Abrir correo</a> · <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Abrir WhatsApp</a>`;
       } finally {
@@ -1015,10 +1014,7 @@
       document.getElementById('toggleLetterBtn').textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
     });
 
-
     // Cápsula con fecha bloqueada: solo Mario puede activar "Desbloquear"
-    // IMPORTANTE: Cambia CAPSULE_KEY_HASH por el SHA-256 de tu propia clave secreta antes de subir el HTML.
-    // Como el HTML se ejecuta en el navegador, no es seguridad de servidor, pero evita que alguien la abra por accidente.
     const CAPSULE_KEY_HASH = '14added4c9e528931863759d2bb72c549f96d0ca471c50ea16f257d8200c3735';
     const CAPSULE_DEFAULT_PASSPHRASE = '23312026';
     const CAPSULE_STORAGE_KEY = 'rosmery_capsula_v1';
@@ -1162,3 +1158,4 @@
   </script>
 </body>
 </html>
+```[cite: 8]
