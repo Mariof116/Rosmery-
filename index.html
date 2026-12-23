@@ -410,13 +410,17 @@
       border-radius: 18px;
       filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
     }
-    @media (max-width: 600px) {
-      .corner-rosmery {
-        width: 78px;
-        right: 12px;
-        bottom: 12px;
-      }
-    }
+   @media (max-width: 600px) {
+  body {
+    padding-bottom: calc(11.5rem + env(safe-area-inset-bottom));
+  }
+
+  .corner-rosmery {
+    width: 78px;
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
 
     @media (prefers-reduced-motion: reduce) {
       .particle, header > * { animation: none !important; }
