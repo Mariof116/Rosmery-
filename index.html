@@ -4,181 +4,316 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Para Rosmery</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#f8f5fc; --card:#fff; --ink:#292233; --soft:#695c7a; --lila:#8c6bb1; --tint:#ede5f5; --line:#ddd2ea; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    html { scroll-behavior:smooth; }
-    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--ink); line-height:1.65; padding-bottom:10rem; overflow-x:hidden; }
-    h1, h2, h3, .serif { font-family:'Cormorant Garamond',serif; }
-    nav { position:sticky; top:0; z-index:30; background:rgba(248,245,252,.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:.75rem; display:flex; justify-content:center; gap:1rem; font-size:.78rem; text-transform:uppercase; }
-    nav a { text-decoration:none; color:var(--soft); }
-    .wrap { max-width:740px; margin:0 auto; padding:0 1.2rem; position:relative; z-index:2; }
-    header { text-align:center; padding:4rem 1rem 2.5rem; }
-    .tag { font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; color:var(--lila); display:block; margin-bottom:.5rem; }
-    h1 { font-size:clamp(2.5rem,7vw,3.8rem); font-weight:400; margin-bottom:.75rem; }
-    .box { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.4rem; margin-top:1.2rem; }
-    .btn { background:var(--lila); color:#fff; border:none; padding:.5rem 1rem; border-radius:99px; font-size:.82rem; cursor:pointer; }
-    .btn-alt { background:transparent; color:var(--lila); border:1px solid var(--lila); }
-    section { padding-top:3rem; margin-top:2.2rem; border-top:1px solid var(--line); }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.8rem; margin:1.2rem 0; }
-    .tomo { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--lila); border-radius:8px; padding:.9rem; text-align:left; cursor:pointer; }
-    .tomo.on { background:var(--tint); }
-    .quote { font-family:'Cormorant Garamond',serif; font-size:1.5rem; font-style:italic; margin:.7rem 0; }
-    .note { background:var(--tint); border-left:3px solid var(--lila); padding:.7rem .9rem; border-radius:6px; font-size:.88rem; margin-bottom:1rem; }
-    .vale { width:100%; background:var(--card); border:2px dashed var(--lila); border-radius:14px; padding:1.8rem 1rem; cursor:pointer; }
-    .hide { display:none; }
-    .fields { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin:1rem 0; }
-    input { width:100%; padding:.6rem .8rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); margin-top:.3rem; }
-    .bg-walk { position:fixed; bottom:0; left:0; width:100%; pointer-events:none; z-index:1; overflow:hidden; }
-    .bg-walk video,
-    .bg-walk img {
-      display:block;
-      width:clamp(190px,22vw,300px);
-      background:transparent;
-      opacity:.85;
-      animation:paseo 24s linear infinite;
-      mix-blend-mode:normal;
+    :root {
+      --bg-1: #160c24;
+      --bg-2: #2b1647;
+      --bg-3: #43226b;
+      --panel: rgba(31, 16, 53, 0.72);
+      --border: rgba(216, 180, 254, 0.24);
+      --text: #f7f1ff;
+      --muted: #d8c6f3;
+      --accent: #c084fc;
     }
-    /* Prueba rápida solo si el .webm aún no trae canal alfa real */
-    .bg-walk.blend-black video { mix-blend-mode:screen; filter:contrast(1.15); }
-    @keyframes paseo { 0%{transform:translateX(-25vw) scaleX(1)} 48%{transform:translateX(100vw) scaleX(1)} 50%{transform:translateX(100vw) scaleX(-1)} 98%{transform:translateX(-25vw) scaleX(-1)} 100%{transform:translateX(-25vw) scaleX(1)} }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Georgia", "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(192, 132, 252, 0.22), transparent 45%),
+        radial-gradient(circle at 82% 78%, rgba(139, 92, 246, 0.2), transparent 50%),
+        linear-gradient(155deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Fondo animado 3D con fusión sobre fondo oscuro */
+    .bg-walk {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .bg-walk.blend-black {
+      mix-blend-mode: screen;
+    }
+
+    .bg-walk video {
+      width: min(75vw, 620px);
+      height: auto;
+      will-change: transform, opacity;
+      animation: rosmery-paso-centro 12s linear infinite;
+    }
+
+    @keyframes rosmery-paso-centro {
+      0% {
+        transform: translateX(65vw) scale(0.96);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.92;
+      }
+      78% {
+        transform: translateX(0) scale(1.16);
+        opacity: 0.92;
+      }
+      100% {
+        transform: translateX(-4vw) scale(1.22);
+        opacity: 0;
+      }
+    }
+
+    /* Contenido principal */
+    .page {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 44px 20px 96px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      padding: 28px 26px;
+      margin-bottom: 24px;
+    }
+
+    header.card {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    header h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    nav {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(192, 132, 252, 0.14);
+      font-size: 0.95rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    nav a:hover {
+      background: rgba(192, 132, 252, 0.3);
+      transform: translateY(-1px);
+    }
+
+    .player {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .player-meta .title {
+      font-size: 1.02rem;
+    }
+
+    .player-meta .status {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .player-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: rgba(192, 132, 252, 0.22);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: rgba(192, 132, 252, 0.38);
+    }
+
+    h2 {
+      font-size: 1.55rem;
+      font-weight: normal;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .entry + .entry {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .entry h3 {
+      font-size: 1.15rem;
+      font-weight: normal;
+      margin-bottom: 6px;
+    }
+
+    p {
+      color: var(--muted);
+      line-height: 1.82;
+      font-size: 1.03rem;
+    }
+
+    .epilogo {
+      text-align: center;
+      font-style: italic;
+    }
   </style>
 </head>
 <body>
-  <nav><a href="#inicio">Inicio</a><a href="#estante">Estante</a><a href="#cafe">Café</a><a href="#carta">Epílogo</a></nav>
-  <div class="wrap">
-    <header id="inicio">
-      <span class="tag">Desde el 15 de noviembre</span>
-      <h1>Para Rosmery</h1>
-      <p style="color:var(--soft)">Un rincón en tono lila para leer sin prisa.</p>
-      <div class="box" style="max-width:460px; margin:1.5rem auto 0;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:.5rem;">
-          <div style="text-align:left"><strong id="songName">Bruno Mars - Just The Way You Are</strong><div id="songState" style="font-size:.76rem; color:var(--soft)">Lista para sonar</div></div>
-          <button class="btn" id="playBtn" type="button">Escuchar</button>
-        </div>
-        <audio id="player" src="./Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3" loop></audio>
-        <div style="margin-top:.8rem; padding-top:.8rem; border-top:1px solid var(--line); display:flex; gap:.5rem; flex-wrap:wrap;">
-          <label class="btn btn-alt" style="font-size:.75rem">Subir audio<input type="file" id="fileIn" accept="audio/*" class="hide"></label>
-          <input type="url" id="urlIn" placeholder="Enlace directo .mp3..." style="flex:1; margin:0; padding:.4rem .7rem; border-radius:99px">
-          <button class="btn" id="urlBtn" type="button" style="font-size:.75rem">Usar</button>
-        </div>
-      </div>
-    </header>
-
-    <section id="estante">
-      <span class="tag">Capítulo I</span>
-      <h2>El estante</h2>
-      <div style="margin-top:.7rem"><button class="btn" id="allBtn" type="button">Todos (8)</button> <button class="btn btn-alt" id="favBtn" type="button">Marcados (<span id="favNum">0</span>)</button></div>
-      <div class="grid" id="grid"></div>
-      <div class="box">
-        <span class="tag" id="rNum"></span>
-        <h3 id="rTit" style="font-size:1.5rem"></h3>
-        <div class="quote" id="rQuo"></div>
-        <div class="note" id="rNot"></div>
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem;">
-          <div><button class="btn btn-alt" id="prevBtn" type="button">Anterior</button> <button class="btn btn-alt" id="nextBtn" type="button">Siguiente</button></div>
-          <button class="btn" id="markBtn" type="button">Guardar</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="cafe">
-      <span class="tag">Capítulo II</span>
-      <h2>Un café pendiente</h2>
-      <button class="vale" id="valeBtn" type="button" style="margin-top:1rem"><span class="tag">Vale especial</span><strong class="serif" style="font-size:1.7rem">Cita para un café · válido por un día</strong></button>
-      <div class="box hide" id="valeBox">
-        <span class="tag">Plot twist</span>
-        <h3 style="font-size:1.6rem">Válido para las veces que quieras.</h3>
-        <div class="fields">
-          <div><label>Fecha<input type="date" id="cDate"></label></div>
-          <div><label>Hora<input type="time" id="cTime"></label></div>
-        </div>
-        <label>Lugar o antojo<input type="text" id="cPlace" placeholder="Un café tranquilo..."></label>
-        <div style="display:flex; gap:.5rem; flex-wrap:wrap; margin-top:1rem;">
-          <button class="btn" id="copyBtn" type="button">Copiar invitación</button>
-          <button class="btn btn-alt" id="icsBtn" type="button">Calendario (.ics)</button>
-        </div>
-        <div id="cMsg" class="note hide" style="margin-top:.9rem"></div>
-      </div>
-    </section>
-
-    <section id="carta">
-      <span class="tag">Epílogo</span>
-      <h2>Antes de cerrar</h2>
-      <div class="box" style="text-align:center">
-        <button class="btn" id="openLetter" type="button">Leer nota</button>
-        <div id="letter" class="hide" style="text-align:left; margin-top:1.2rem; padding-top:1.2rem; border-top:1px solid var(--line);">
-          <p>Rosmery, desde el 15 de noviembre conversar contigo se ha sentido natural y ligero.</p>
-          <p style="margin-top:.8rem">Hice este espacio lila sin prisas ni presiones; cuando te provoque cambiar la pantalla por un café, aquí sigue pendiente. — Mario</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <div class="bg-walk" id="bgWalk" aria-hidden="true">
-    <video id="walkVideo" autoplay loop muted playsinline>
-      <source src="./rosmery-caminando.webm" type="video/webm">
+  <div class="bg-walk blend-black" aria-hidden="true">
+    <video autoplay loop muted playsinline preload="auto">
+      <source src="./rosmery-caminando.webm" type="video/webm" />
     </video>
   </div>
 
+  <div class="page">
+    <header class="card">
+      <h1>Para Rosmery</h1>
+      <p>Edición nueva — Tomos, Café y Epílogo.</p>
+      <nav>
+        <a href="#tomos">Tomos</a>
+        <a href="#cafe">Café</a>
+        <a href="#epilogo">Epílogo</a>
+      </nav>
+    </header>
+
+    <section class="card player" aria-label="Reproductor">
+      <div class="player-meta">
+        <div class="title" id="trackTitle">Pista 1</div>
+        <div class="status" id="trackStatus">Listo</div>
+      </div>
+      <div class="player-actions">
+        <button type="button" id="prevBtn">Anterior</button>
+        <button type="button" id="playBtn">Reproducir</button>
+        <button type="button" id="nextBtn">Siguiente</button>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <main>
+      <section class="card" id="tomos">
+        <h2>Tomos</h2>
+        <article class="entry">
+          <h3>Tomo I</h3>
+          <p>Escribe aquí el contenido de tu primer tomo.</p>
+        </article>
+        <article class="entry">
+          <h3>Tomo II</h3>
+          <p>Escribe aquí el contenido de tu segundo tomo.</p>
+        </article>
+        <article class="entry">
+          <h3>Tomo III</h3>
+          <p>Escribe aquí el contenido de tu tercer tomo.</p>
+        </article>
+      </section>
+
+      <section class="card" id="cafe">
+        <h2>Café</h2>
+        <p>Escribe aquí el texto de la sección Café.</p>
+      </section>
+
+      <section class="card epilogo" id="epilogo">
+        <h2>Epílogo</h2>
+        <p>Escribe aquí el cierre de la página.</p>
+      </section>
+    </main>
+  </div>
+
   <script>
-    const tomos = [
-      { id:1, n:'Tomo I', t:'15 de noviembre', q:'“Hay personas que llegan sin ruido y vuelven favorita una fecha.”', m:'Nota: Buena vibra desde el inicio.' },
-      { id:2, n:'Tomo II', t:'Twins', q:'“Qué gusto coincidir con alguien que entiende los mismos códigos.”', m:'Nota: Todo fluye más fácil.' },
-      { id:3, n:'Tomo III', t:'Entre páginas', q:'“Serías de esos libros que uno deja con marcapáginas.”', m:'Nota: Merece releerse.' },
-      { id:4, n:'Tomo IV', t:'Sin prisa', q:'“Nada forzado: cada charla se disfruta como una buena página.”', m:'Nota: Paso a paso.' },
-      { id:5, n:'Tomo V', t:'Aroma a café', q:'“Algunas pláticas merecen una mesa tranquila y dos tazas.”', m:'Nota: Ver Capítulo II.' },
-      { id:6, n:'Tomo VI', t:'Certezas', q:'“Coincidir contigo ya fue un buen acierto.”', m:'Nota: Así de simple.' },
-      { id:7, n:'Tomo VII', t:'Tu capítulo', q:'“Ojalá siempre encuentres un color, una canción y un libro.”', m:'Nota: Tú eliges.' },
-      { id:8, n:'Tomo VIII', t:'Por leer', q:'“Las mejores historias se arman una conversación a la vez.”', m:'Nota: Continuará...' }
+    const tracks = [
+      { title: "Pista 1", src: "./track1.mp3" },
+      { title: "Pista 2", src: "./track2.mp3" },
+      { title: "Pista 3", src: "./track3.mp3" }
     ];
-    let idx = 0, favs = new Set(), onlyFav = false;
-    const draw = () => {
-      const list = onlyFav ? tomos.filter(x => favs.has(x.id)) : tomos;
-      document.getElementById('grid').innerHTML = list.map(x => `<button class="tomo ${tomos[idx].id===x.id?'on':''}" onclick="sel(${x.id})"><span class="tag">${x.n} ${favs.has(x.id)?'★':''}</span><strong>${x.t}</strong></button>`).join('') || '<p>Sin marcados aún.</p>';
-      const b = tomos[idx];
-      document.getElementById('rNum').textContent = b.n;
-      document.getElementById('rTit').textContent = b.t;
-      document.getElementById('rQuo').textContent = b.q;
-      document.getElementById('rNot').textContent = b.m;
-      document.getElementById('favNum').textContent = favs.size;
-    };
-    window.sel = id => { idx = tomos.findIndex(x => x.id === id); draw(); };
-    document.getElementById('prevBtn').onclick = () => { idx = (idx + 7) % 8; draw(); };
-    document.getElementById('nextBtn').onclick = () => { idx = (idx + 1) % 8; draw(); };
-    document.getElementById('markBtn').onclick = () => { const id = tomos[idx].id; favs.has(id) ? favs.delete(id) : favs.add(id); draw(); };
-    document.getElementById('allBtn').onclick = () => { onlyFav = false; draw(); };
-    document.getElementById('favBtn').onclick = () => { onlyFav = true; draw(); };
-    draw();
 
-    const p = document.getElementById('player'), pb = document.getElementById('playBtn');
-    pb.onclick = () => p.paused ? (p.play(), pb.textContent='Pausar') : (p.pause(), pb.textContent='Escuchar');
-    document.getElementById('fileIn').onchange = e => { if(e.target.files[0]){ p.src = URL.createObjectURL(e.target.files[0]); document.getElementById('songName').textContent = e.target.files[0].name; p.play(); pb.textContent='Pausar'; }};
-    document.getElementById('urlBtn').onclick = () => { const u = document.getElementById('urlIn').value.trim(); if(u){ p.src = u; document.getElementById('songName').textContent = 'Audio enlazado'; p.play(); pb.textContent='Pausar'; }};
+    let index = 0;
+    const audio = document.getElementById("audio");
+    const trackTitle = document.getElementById("trackTitle");
+    const trackStatus = document.getElementById("trackStatus");
+    const playBtn = document.getElementById("playBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
 
-    document.getElementById('valeBtn').onclick = () => document.getElementById('valeBox').classList.toggle('hide');
-    document.getElementById('openLetter').onclick = () => document.getElementById('letter').classList.toggle('hide');
-    document.getElementById('copyBtn').onclick = () => {
-      const txt = `Café pendiente · Fecha: ${document.getElementById('cDate').value || 'Por definir'} · Hora: ${document.getElementById('cTime').value || 'Por definir'} · Lugar: ${document.getElementById('cPlace').value || 'Sorpresa'}`;
-      navigator.clipboard?.writeText(txt);
-      const m = document.getElementById('cMsg'); m.textContent = 'Copiado: ' + txt; m.classList.remove('hide');
-    };
-    document.getElementById('icsBtn').onclick = () => {
-      const d = (document.getElementById('cDate').value || '2026-12-26').replace(/-/g,'');
-      const t = (document.getElementById('cTime').value || '17:00').replace(':','') + '00';
-      const ics = `BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:${d}T${t}\nSUMMARY:Café con Mario\nEND:VEVENT\nEND:VCALENDAR`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'})); a.download = 'cafe-rosmery.ics'; a.click();
-    };
+    function setTrack(nextIndex, shouldPlay = false) {
+      index = (nextIndex + tracks.length) % tracks.length;
+      audio.src = tracks[index].src;
+      trackTitle.textContent = tracks[index].title;
+      trackStatus.textContent = shouldPlay ? "Reproduciendo" : "Listo";
+      if (shouldPlay) {
+        audio.play().catch(() => {
+          trackStatus.textContent = "Pulsa Reproducir";
+        });
+      }
+    }
 
-    // Respaldo limpio si el .webm no carga o falla
-    const walkVid = document.getElementById('walkVideo');
-    const bgWalk = document.getElementById('bgWalk');
-    walkVid?.addEventListener('error', () => {
-      bgWalk.innerHTML = '<img src="./rosmery.png" alt="">';
+    playBtn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playBtn.textContent = "Pausar";
+          trackStatus.textContent = "Reproduciendo";
+        }).catch(() => {
+          trackStatus.textContent = "Archivo no encontrado";
+        });
+      } else {
+        audio.pause();
+        playBtn.textContent = "Reproducir";
+        trackStatus.textContent = "Pausado";
+      }
     });
+
+    prevBtn.addEventListener("click", () => setTrack(index - 1, !audio.paused));
+    nextBtn.addEventListener("click", () => setTrack(index + 1, !audio.paused));
+    audio.addEventListener("ended", () => setTrack(index + 1, true));
+
+    setTrack(0, false);
   </script>
 </body>
 </html>
