@@ -11,9 +11,11 @@
     :root {
       --bg: #faf8fc;
       --surface: #ffffff;
+      --surface-translucent: rgba(255, 255, 255, 0.86);
+      --nav-bg: rgba(255, 255, 255, 0.88);
       --text: #2a2433;
       --muted: #685f75;
-      --accent: #7d6b91;
+      --accent: #8b6fb0;
       --accent-soft: #ede8f2;
       --border: #dfd7e8;
     }
@@ -28,7 +30,7 @@
       transition: background-color 0.45s ease, color 0.45s ease;
       padding-bottom: 11rem;
       position: relative;
-      overflow-x: clip;
+      overflow-x: hidden;
     }
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
@@ -37,7 +39,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      background: var(--nav-bg);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 1rem;
@@ -49,8 +51,12 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
     }
-    nav a { text-decoration: none; color: var(--muted); transition: color 0.25s; }
-    nav a:hover { color: var(--accent); }
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      transition: color 0.25s;
+    }
+    nav a:hover, nav a:focus-visible { color: var(--accent); outline: none; }
 
     .container {
       max-width: 760px;
@@ -60,7 +66,10 @@
       z-index: 2;
     }
 
-    header { text-align: center; padding: 4.5rem 1rem 3rem; }
+    header {
+      text-align: center;
+      padding: 4.5rem 1rem 3rem;
+    }
     header > * { animation: heroReveal 0.7s ease both; }
     header > *:nth-child(2) { animation-delay: 0.08s; }
     header > *:nth-child(3) { animation-delay: 0.16s; }
@@ -100,7 +109,11 @@
       border-radius: 999px;
       box-shadow: 0 6px 20px rgba(0,0,0,0.03);
     }
-    .palette-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; }
+    .palette-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
     .swatches { display: flex; gap: 0.6rem; }
     .swatch {
       width: 24px;
@@ -111,30 +124,35 @@
       transition: transform 0.2s, border-color 0.2s;
     }
     .swatch:hover { transform: scale(1.12); }
-    .swatch.active { border-color: var(--text); transform: scale(1.15); }
-
-    .audio-card, .reader-box, .letter-card, .coupon-btn, .book-card {
-      background-color: color-mix(in srgb, var(--surface) 86%, transparent);
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.15);
     }
 
     .audio-card {
       margin: 2rem auto 0;
-      max-width: 480px;
+      max-width: 520px;
+      background: var(--surface-translucent);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 1rem 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
       box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+      backdrop-filter: blur(8px);
     }
     .audio-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      gap: 0.75rem;
+      flex-wrap: wrap;
     }
-    .audio-info { text-align: left; }
+    .audio-info { text-align: left; flex: 1 1 210px; min-width: 0; }
     .audio-title { font-size: 0.88rem; font-weight: 500; }
     .audio-sub { font-size: 0.75rem; color: var(--muted); }
-
+    .audio-controls { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
     .btn {
       background: var(--accent);
       color: #fff;
@@ -152,16 +170,20 @@
       justify-content: center;
       gap: 0.35rem;
     }
-    .btn:hover { opacity: 0.9; }
+    .btn:hover { opacity: 0.92; }
     .btn:active { transform: scale(0.97); }
-    .btn-sm { padding: 0.42rem 0.82rem; font-size: 0.76rem; }
+    .btn-sm { padding: 0.45rem 0.8rem; font-size: 0.78rem; }
     .btn-outline {
       background: transparent;
       color: var(--accent);
       border: 1px solid var(--accent);
     }
 
-    section { padding: 3.5rem 0 1.5rem; border-top: 1px solid var(--border); margin-top: 2.5rem; }
+    section {
+      padding: 3.5rem 0 1.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 2.5rem;
+    }
     .chapter-tag {
       font-size: 0.72rem;
       letter-spacing: 0.14em;
@@ -170,10 +192,25 @@
       display: block;
       margin-bottom: 0.35rem;
     }
-    section h2 { font-size: 2rem; font-weight: 400; margin-bottom: 0.65rem; }
-    .section-desc { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.75rem; }
+    section h2 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.65rem;
+    }
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
 
-    .shelf-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.75rem; }
+    .shelf-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
     .filter-group { display: flex; gap: 0.5rem; }
     .chip {
       border: 1px solid var(--border);
@@ -183,56 +220,159 @@
       border-radius: 999px;
       font-size: 0.8rem;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
 
-    .shelf-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; margin-bottom: 1.5rem; }
-    @media (min-width: 600px) { .shelf-grid { grid-template-columns: repeat(4, 1fr); } }
+    .shelf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 600px) {
+      .shelf-grid { grid-template-columns: repeat(4, 1fr); }
+    }
     .book-card {
+      background: var(--surface-translucent);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 8px;
       padding: 1rem 0.85rem;
       cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
       text-align: left;
       position: relative;
       min-height: 112px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      backdrop-filter: blur(8px);
+      color: var(--text);
     }
+    .book-card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.05); }
     .book-card.selected { background: var(--accent-soft); }
     .book-num { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
-    .book-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 600; margin-top: 0.35rem; }
+    .book-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 600; line-height: 1.2; margin-top: 0.35rem; }
     .bookmark-dot { position: absolute; top: 0.65rem; right: 0.65rem; font-size: 0.85rem; color: var(--accent); }
 
-    .reader-box { border: 1px solid var(--border); border-radius: 14px; padding: 2rem 1.75rem; box-shadow: 0 10px 28px rgba(0,0,0,0.04); }
-    .reader-quote { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.35rem, 3.2vw, 1.75rem); font-style: italic; margin: 0.75rem 0 1rem; }
-    .reader-note { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 0.75rem 1rem; border-radius: 6px; font-size: 0.88rem; margin-bottom: 1.35rem; }
-    .reader-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .reader-box {
+      background: var(--surface-translucent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      backdrop-filter: blur(8px);
+    }
+    .reader-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.75rem);
+      font-style: italic;
+      line-height: 1.45;
+      margin: 0.75rem 0 1rem;
+    }
+    .reader-note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--text);
+      margin-bottom: 1.35rem;
+    }
+    .reader-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
 
-    .coupon-btn { width: 100%; border: 2px dashed var(--accent); border-radius: 16px; padding: 2rem 1.25rem; text-align: center; cursor: pointer; }
-    .coupon-reveal { display: none; margin-top: 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.75rem; }
-    .coupon-reveal.open { display: block; animation: fadeIn 0.35s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
+    .coupon-btn {
+      width: 100%;
+      background: var(--surface-translucent);
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, background-color 0.2s;
+      backdrop-filter: blur(8px);
+    }
+    .coupon-btn:hover { background: var(--accent-soft); transform: translateY(-2px); }
+    .coupon-reveal {
+      display: none;
+      margin-top: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.04);
+      animation: fadeIn 0.35s ease;
+    }
+    .coupon-reveal.open { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 0.9rem; margin: 1.25rem 0; }
     @media (min-width: 520px) { .form-grid { grid-template-columns: 1fr 1fr; } }
     label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 0.35rem; }
-    input { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: var(--bg); color: var(--text); }
+    input {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--bg);
+      color: var(--text);
+    }
     .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem; }
-    .status-msg { margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; font-size: 0.88rem; display: none; }
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      display: none;
+    }
     .status-msg.show { display: block; background: var(--accent-soft); border-left: 3px solid var(--accent); }
 
-    .letter-card { border: 1px solid var(--border); border-radius: 14px; padding: 2rem 1.75rem; text-align: center; }
-    .letter-body { display: none; text-align: left; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+    .letter-card {
+      background: var(--surface-translucent);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.75rem;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .letter-body {
+      display: none;
+      text-align: left;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 1rem;
+      color: var(--text);
+    }
     .letter-body.open { display: block; animation: fadeIn 0.4s ease; }
     .letter-body p { margin-bottom: 1.05rem; }
 
     footer { text-align: center; margin-top: 4rem; font-size: 0.78rem; color: var(--muted); }
 
     .bg-particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .particle { position: absolute; bottom: -20px; border-radius: 50%; background: var(--accent); opacity: 0.22; animation: floatUp linear infinite; }
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.22;
+      animation: floatUp linear infinite;
+    }
     @keyframes floatUp {
       0% { transform: translateY(0) translateX(0); opacity: 0; }
       15% { opacity: 0.25; }
@@ -241,25 +381,53 @@
     }
 
     .eq-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 16px; margin-left: 8px; vertical-align: middle; }
-    .eq-bars span { width: 3px; height: 4px; border-radius: 2px; background: var(--accent); }
+    .eq-bars span { width: 3px; height: 4px; border-radius: 2px; background: var(--accent); transition: height 0.2s ease; }
     .eq-bars.playing span:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
     .eq-bars.playing span:nth-child(2) { animation: eqBounce 0.55s ease-in-out infinite 0.15s; }
     .eq-bars.playing span:nth-child(3) { animation: eqBounce 0.8s ease-in-out infinite 0.3s; }
-    @keyframes eqBounce { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
 
-    .walker-track { position: fixed; inset: auto 0 0 0; pointer-events: none; z-index: 1; }
-    .rosmery-stage { position: absolute; bottom: 8px; left: 0; width: clamp(120px, 14vw, 190px); animation: patrolX 22s linear infinite; will-change: transform; }
-    .rosmery-walker { display: block; width: 100%; height: auto; object-fit: contain; opacity: 0.78; }
-    @keyframes patrolX {
-      0% { transform: translateX(-18vw) scaleX(1); }
-      46% { transform: translateX(calc(100vw - 105%)) scaleX(1); }
-      50% { transform: translateX(calc(100vw - 105%)) scaleX(-1); }
-      96% { transform: translateX(-18vw) scaleX(-1); }
-      100% { transform: translateX(-18vw) scaleX(1); }
+    /* Ilustración de Rosmery en la esquina inferior derecha */
+    .corner-rosmery {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: clamp(92px, 14vw, 152px);
+      height: auto;
+      z-index: 30;
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.12));
+    }
+    body[data-theme="noche"] .corner-rosmery {
+      mix-blend-mode: normal;
+      background: rgba(250, 248, 252, 0.92);
+      padding: 6px;
+      border-radius: 18px;
+      filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.45));
+    }
+   @media (max-width: 600px) {
+  body {
+    padding-bottom: calc(11.5rem + env(safe-area-inset-bottom));
+  }
+
+  .corner-rosmery {
+    width: 78px;
+    right: calc(10px + env(safe-area-inset-right));
+    bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+}
+
+    @media (prefers-reduced-motion: reduce) {
+      .particle, header > * { animation: none !important; }
     }
   </style>
 </head>
-<body data-theme="lavanda">
+<body>
   <nav>
     <a href="#inicio">Inicio</a>
     <a href="#estante">Cap. I · Estante</a>
@@ -274,32 +442,33 @@
       <p class="subtitle">Un pequeño libro digital para leer sin prisa, con un par de frases, un café pendiente y el color que tú elijas.</p>
 
       <div class="palette-picker">
-        <span class="palette-label">Empieza en lila, tu color. Cámbialo si quieres:</span>
-        <div class="swatches" id="swatches">
-          <button class="swatch" data-theme="terracota" style="background:#b07d62" aria-label="Terracota cálido"></button>
-          <button class="swatch" data-theme="salvia" style="background:#6d8471" aria-label="Verde salvia"></button>
-          <button class="swatch active" data-theme="lavanda" style="background:#7d6b91" aria-label="Lavanda suave"></button>
-          <button class="swatch" data-theme="rosa" style="background:#b57380" aria-label="Rosa antiguo"></button>
-          <button class="swatch" data-theme="azul" style="background:#5b748c" aria-label="Azul lectura"></button>
-          <button class="swatch" data-theme="noche" style="background:#2b2826" aria-label="Tinta nocturna"></button>
+        <span class="palette-label">Dedicado en lila (su favorito) · o cambia el tono de la página:</span>
+        <div class="swatches" id="swatches" role="group" aria-label="Paleta de colores">
+          <button class="swatch active" data-theme="lila" style="background:#8b6fb0" aria-label="Lila favorito" aria-pressed="true"></button>
+          <button class="swatch" data-theme="lavanda" style="background:#a28cc2" aria-label="Lavanda suave" aria-pressed="false"></button>
+          <button class="swatch" data-theme="terracota" style="background:#b07d62" aria-label="Terracota cálido" aria-pressed="false"></button>
+          <button class="swatch" data-theme="salvia" style="background:#6d8471" aria-label="Verde salvia" aria-pressed="false"></button>
+          <button class="swatch" data-theme="rosa" style="background:#b57380" aria-label="Rosa antiguo" aria-pressed="false"></button>
+          <button class="swatch" data-theme="noche" style="background:#2b2826" aria-label="Tinta nocturna" aria-pressed="false"></button>
         </div>
       </div>
 
       <div class="audio-card">
         <div class="audio-top">
           <div class="audio-info">
-            <div class="audio-title" id="audioTrackName">
-              <span id="audioTrackLabel">Bruno Mars - Just The Way You Are</span>
-              <span class="eq-bars" id="eqBars"><span></span><span></span><span></span></span>
+            <div class="audio-title">
+              <span id="audioTrackName">Bruno Mars - Just The Way You Are</span>
+              <span class="eq-bars" id="eqBars" aria-hidden="true"><span></span><span></span><span></span></span>
             </div>
-            <div class="audio-sub" id="audioStatus">Lista para reproducir</div>
+            <div class="audio-sub" id="audioStatus">Pista 1 de 3 · Lista para reproducir</div>
           </div>
-          <div style="display:flex; gap:0.45rem;">
-            <button class="btn" id="playBtn" type="button">Escuchar</button>
-            <button class="btn btn-outline btn-sm" id="nextAudioBtn" type="button">Siguiente</button>
+          <div class="audio-controls">
+            <button class="btn btn-outline btn-sm" id="prevTrackBtn" type="button" aria-label="Canción anterior">Anterior</button>
+            <button class="btn btn-sm" id="playBtn" type="button">Escuchar</button>
+            <button class="btn btn-outline btn-sm" id="nextTrackBtn" type="button" aria-label="Siguiente canción">Siguiente</button>
           </div>
         </div>
-        <audio id="customAudio" preload="metadata"></audio>
+        <audio id="customAudio" preload="metadata" style="display:none;"></audio>
       </div>
     </header>
 
@@ -339,7 +508,7 @@
 
       <button class="coupon-btn" id="couponBtn" type="button">
         <div class="eyebrow" style="margin-bottom:0.35rem;">Vale especial</div>
-        <div class="serif" style="font-size:1.8rem; font-weight:600; color:var(--text);">Cita para un café · válido por una sola vez</div>
+        <div class="serif" style="font-size:1.8rem; font-weight:600; color:var(--text);">Cita para un café · válido solo por un día</div>
         <div style="font-size:0.85rem; color:var(--muted); margin-top:0.35rem;">Toca aquí para canjear</div>
       </button>
 
@@ -364,7 +533,7 @@
         </div>
 
         <div class="btn-row">
-          <button class="btn" id="sendCoffeeBtn" type="button">Enviar a Mario</button>
+          <button class="btn" id="sendCoffeeBtn" type="button">Preparar mensaje</button>
           <button class="btn btn-outline" id="downloadIcsBtn" type="button">Guardar en calendario (.ics)</button>
           <button class="btn btn-outline" id="copySummaryBtn" type="button">Copiar resumen</button>
         </div>
@@ -395,40 +564,29 @@
   </div>
 
   <div class="bg-particles" id="bgParticles" aria-hidden="true"></div>
-  <div class="walker-track" aria-hidden="true">
-    <div class="rosmery-stage">
-      <video class="rosmery-walker" src="rosmery-caminando.webm" autoplay muted loop playsinline></video>
-    </div>
-  </div>
+  <img
+    src="./rosmery-esquina.png"
+    alt="Ilustración de Rosmery caminando"
+    class="corner-rosmery"
+  />
 
   <script>
+    const STORAGE_KEY = 'rosmery_edicion_v2';
     const themes = {
-      terracota: { bg: '#fdfaf6', surface: '#ffffff', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
-      salvia:    { bg: '#f6faf7', surface: '#ffffff', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
-      lavanda:   { bg: '#faf8fc', surface: '#ffffff', text: '#2a2433', muted: '#685f75', accent: '#7d6b91', soft: '#ede8f2', border: '#dfd7e8' },
-      rosa:      { bg: '#fcf7f8', surface: '#ffffff', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
-      azul:      { bg: '#f5f8fb', surface: '#ffffff', text: '#1f2a33', muted: '#586978', accent: '#5b748c', soft: '#e3ebf2', border: '#d2dde8' },
-      noche:     { bg: '#1e1c1a', surface: '#282522', text: '#f2ede7', muted: '#b3a99e', accent: '#d1a388', soft: '#36312d', border: '#3d3732' }
+      lila:      { bg: '#faf8fc', surface: '#ffffff', nav: 'rgba(250,248,252,0.90)', text: '#2a2433', muted: '#685f75', accent: '#8b6fb0', soft: '#ede8f2', border: '#dfd7e8' },
+      lavanda:   { bg: '#f7f4fb', surface: '#ffffff', nav: 'rgba(247,244,251,0.90)', text: '#2d2638', muted: '#6d627d', accent: '#a28cc2', soft: '#eae4f5', border: '#dad0ea' },
+      terracota: { bg: '#fdfaf6', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#2c2825', muted: '#6e655e', accent: '#b07d62', soft: '#f2e8e2', border: '#e6ddd5' },
+      salvia:    { bg: '#f6faf7', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#232e26', muted: '#5a6b5e', accent: '#6d8471', soft: '#e4ede6', border: '#d5e0d7' },
+      rosa:      { bg: '#fcf7f8', surface: '#ffffff', nav: 'rgba(255,255,255,0.88)', text: '#332427', muted: '#755f63', accent: '#b57380', soft: '#f4e5e8', border: '#e8d5d9' },
+      noche:     { bg: '#1e1b24', surface: '#292531', nav: 'rgba(41,37,49,0.92)', text: '#f3eff8', muted: '#b8aec9', accent: '#c3a6eb', soft: '#363042', border: '#413a50' }
     };
 
-    const applyTheme = (name) => {
-      const t = themes[name];
-      if (!t) return;
-      document.body.dataset.theme = name;
-      document.querySelectorAll('.swatch').forEach(s => s.classList.toggle('active', s.dataset.theme === name));
-      const r = document.documentElement.style;
-      r.setProperty('--bg', t.bg);
-      r.setProperty('--surface', t.surface);
-      r.setProperty('--text', t.text);
-      r.setProperty('--muted', t.muted);
-      r.setProperty('--accent', t.accent);
-      r.setProperty('--accent-soft', t.soft);
-      r.setProperty('--border', t.border);
-    };
-
-    document.querySelectorAll('.swatch').forEach(btn => {
-      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
-    });
+    // Cambia los nombres/archivos de las pistas 2 y 3 por los MP3 que subas junto al HTML
+    const PLAYLIST = [
+  { title: 'Bruno Mars - Just The Way You Are', src: './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3' },
+  { title: "NF - You're Special", src: './NF%20-%20You%27re%20Special.mp3' },
+  { title: 'Adele - Set Fire to the Rain', src: './Set%20Fire%20to%20the%20Rain.mp3' }
+];
 
     const books = [
       { id: 1, num: 'Tomo I', title: '15 de noviembre', quote: '“Hay personas que no llegan haciendo ruido, solo aparecen un día y de pronto el calendario empieza a tener una fecha favorita.”', note: 'Nota al margen: No hacía falta mucho para notar que la vibra iba a ser buena.' },
@@ -441,9 +599,51 @@
       { id: 8, num: 'Tomo VIII', title: 'Por leer', quote: '“Las mejores historias casi nunca están escritas al principio; se van armando una conversación a la vez.”', note: 'Nota al margen: Continuará...' }
     ];
 
-    let currentBookIndex = 0;
-    const savedIds = new Set();
+    function loadState() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+    function saveState(patch) {
+      try {
+        const next = { ...loadState(), ...patch };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      } catch {}
+    }
+
+    const initialState = loadState();
+    let currentTheme = themes[initialState.theme] ? initialState.theme : 'lila';
+    let currentBookIndex = Number.isInteger(initialState.bookIndex) && books[initialState.bookIndex] ? initialState.bookIndex : 0;
+    let currentTrackIndex = Number.isInteger(initialState.trackIndex) && PLAYLIST[initialState.trackIndex] ? initialState.trackIndex : 0;
+    const savedIds = new Set(Array.isArray(initialState.savedIds) ? initialState.savedIds : []);
     let showOnlySaved = false;
+
+    function applyTheme(name) {
+      const t = themes[name] || themes.lila;
+      currentTheme = name;
+      document.body.dataset.theme = name;
+      const r = document.documentElement.style;
+      r.setProperty('--bg', t.bg);
+      r.setProperty('--surface', t.surface);
+      r.setProperty('--surface-translucent', name === 'noche' ? 'rgba(41, 37, 49, 0.88)' : 'rgba(255, 255, 255, 0.86)');
+      r.setProperty('--nav-bg', t.nav);
+      r.setProperty('--text', t.text);
+      r.setProperty('--muted', t.muted);
+      r.setProperty('--accent', t.accent);
+      r.setProperty('--accent-soft', t.soft);
+      r.setProperty('--border', t.border);
+
+      document.querySelectorAll('.swatch').forEach(btn => {
+        const active = btn.dataset.theme === name;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      saveState({ theme: name });
+    }
+
+    document.querySelectorAll('.swatch').forEach(btn => {
+      btn.addEventListener('click', () => applyTheme(btn.dataset.theme));
+    });
+
     const shelfGrid = document.getElementById('shelfGrid');
     const savedCount = document.getElementById('savedCount');
 
@@ -459,8 +659,17 @@
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'book-card' + (idx === currentBookIndex ? ' selected' : '');
-        card.innerHTML = `${savedIds.has(book.id) ? '<span class="bookmark-dot">★</span>' : ''}<span class="book-num">${book.num}</span><span class="book-title">${book.title}</span>`;
-        card.addEventListener('click', () => { currentBookIndex = idx; renderReader(); renderShelf(); });
+        card.innerHTML = `
+          ${savedIds.has(book.id) ? '<span class="bookmark-dot">★</span>' : ''}
+          <span class="book-num">${book.num}</span>
+          <span class="book-title">${book.title}</span>
+        `;
+        card.addEventListener('click', () => {
+          currentBookIndex = idx;
+          saveState({ bookIndex: idx });
+          renderReader();
+          renderShelf();
+        });
         shelfGrid.appendChild(card);
       });
     }
@@ -475,133 +684,171 @@
       savedCount.textContent = savedIds.size;
     }
 
-    document.getElementById('prevBookBtn').addEventListener('click', () => { currentBookIndex = (currentBookIndex - 1 + books.length) % books.length; renderReader(); renderShelf(); });
-    document.getElementById('nextBookBtn').addEventListener('click', () => { currentBookIndex = (currentBookIndex + 1) % books.length; renderReader(); renderShelf(); });
-    document.getElementById('bookmarkBtn').addEventListener('click', () => {
-      const id = books[currentBookIndex].id;
-      savedIds.has(id) ? savedIds.delete(id) : savedIds.add(id);
+    document.getElementById('prevBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex - 1 + books.length) % books.length;
+      saveState({ bookIndex: currentBookIndex });
       renderReader(); renderShelf();
     });
-    document.getElementById('filterAll').addEventListener('click', () => { showOnlySaved = false; filterAll.classList.add('active'); filterSaved.classList.remove('active'); renderShelf(); });
-    document.getElementById('filterSaved').addEventListener('click', () => { showOnlySaved = true; filterSaved.classList.add('active'); filterAll.classList.remove('active'); renderShelf(); });
+    document.getElementById('nextBookBtn').addEventListener('click', () => {
+      currentBookIndex = (currentBookIndex + 1) % books.length;
+      saveState({ bookIndex: currentBookIndex });
+      renderReader(); renderShelf();
+    });
+    document.getElementById('bookmarkBtn').addEventListener('click', () => {
+      const id = books[currentBookIndex].id;
+      if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+      saveState({ savedIds: [...savedIds] });
+      renderReader(); renderShelf();
+    });
+    document.getElementById('filterAll').addEventListener('click', () => {
+      showOnlySaved = false;
+      document.getElementById('filterAll').classList.add('active');
+      document.getElementById('filterSaved').classList.remove('active');
+      renderShelf();
+    });
+    document.getElementById('filterSaved').addEventListener('click', () => {
+      showOnlySaved = true;
+      document.getElementById('filterSaved').classList.add('active');
+      document.getElementById('filterAll').classList.remove('active');
+      renderShelf();
+    });
+
+    applyTheme(currentTheme);
     renderReader();
     renderShelf();
 
-    // Audio unificado
-    const playlist = [
-      { title: 'Bruno Mars - Just The Way You Are', src: './Bruno%20Mars%20-%20Just%20The%20Way%20You%20Are.mp3' },
-      { title: 'Música dedicada', src: 'musica.mp3' }
-    ];
-    let trackIndex = 0;
-    const audio = document.getElementById('customAudio');
+    // Playlist de 3 canciones con controles Anterior / Siguiente
+    const customAudio = document.getElementById('customAudio');
     const playBtn = document.getElementById('playBtn');
-    const nextAudioBtn = document.getElementById('nextAudioBtn');
+    const prevTrackBtn = document.getElementById('prevTrackBtn');
+    const nextTrackBtn = document.getElementById('nextTrackBtn');
+    const audioTrackName = document.getElementById('audioTrackName');
     const audioStatus = document.getElementById('audioStatus');
-    const audioTrackLabel = document.getElementById('audioTrackLabel');
     const eqBars = document.getElementById('eqBars');
 
-    function loadTrack(idx, autoplay = false) {
-      trackIndex = (idx + playlist.length) % playlist.length;
-      audio.src = playlist[trackIndex].src;
-      audioTrackLabel.textContent = playlist[trackIndex].title;
-      audioStatus.textContent = 'Lista para reproducir';
-      if (autoplay) {
-        audio.play().catch(() => { audioStatus.textContent = 'Toca Escuchar para iniciar'; });
+    function loadTrack(index, autoPlay = false) {
+      currentTrackIndex = (index + PLAYLIST.length) % PLAYLIST.length;
+      const track = PLAYLIST[currentTrackIndex];
+      customAudio.src = track.src;
+      audioTrackName.textContent = track.title;
+      audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Lista para reproducir`;
+      saveState({ trackIndex: currentTrackIndex });
+
+      if (autoPlay) {
+        customAudio.play().then(() => {
+          playBtn.textContent = 'Pausar';
+          audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Reproduciendo...`;
+          eqBars.classList.add('playing');
+        }).catch(() => {
+          playBtn.textContent = 'Escuchar';
+          audioStatus.textContent = `No se pudo cargar ${track.src.replace('./', '')}`;
+          eqBars.classList.remove('playing');
+        });
+      } else {
+        playBtn.textContent = 'Escuchar';
+        eqBars.classList.remove('playing');
       }
     }
 
+    loadTrack(currentTrackIndex, false);
+
     playBtn.addEventListener('click', () => {
-      if (audio.paused) audio.play().catch(() => { audioStatus.textContent = 'No se pudo reproducir el archivo.'; });
-      else audio.pause();
-    });
-    nextAudioBtn.addEventListener('click', () => loadTrack(trackIndex + 1, true));
-    audio.addEventListener('play', () => { eqBars.classList.add('playing'); playBtn.textContent = 'Pausar'; audioStatus.textContent = 'Sonando para ti'; });
-    audio.addEventListener('pause', () => { eqBars.classList.remove('playing'); playBtn.textContent = 'Escuchar'; audioStatus.textContent = 'Música en pausa'; });
-    audio.addEventListener('ended', () => loadTrack(trackIndex + 1, true));
-    audio.addEventListener('error', () => { audioStatus.textContent = 'No se encontró este archivo de audio.'; });
-    loadTrack(0, false);
-
-    // Vale de café
-    document.getElementById('couponBtn').addEventListener('click', () => {
-      document.getElementById('couponReveal').classList.add('open');
-      document.getElementById('couponBtn').style.display = 'none';
-    });
-
-    const getCoffeeSummary = () => {
-      const d = document.getElementById('coffeeDate').value;
-      const t = document.getElementById('coffeeTime').value;
-      const n = document.getElementById('coffeeNote').value.trim();
-      return `Invitación de café con Rosmery\nFecha: ${d || 'por definir'}\nHora: ${t || 'por definir'}${n ? `\nNota/Lugar: ${n}` : ''}`;
-    };
-
-    const showStatus = (html) => {
-      const box = document.getElementById('coffeeStatus');
-      box.innerHTML = html;
-      box.classList.add('show');
-    };
-
-    document.getElementById('copySummaryBtn').addEventListener('click', async () => {
-      const text = getCoffeeSummary();
-      try { await navigator.clipboard.writeText(text); showStatus('Resumen copiado.'); }
-      catch { showStatus(text.replace(/\n/g, '<br>')); }
-    });
-
-    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
-      const d = document.getElementById('coffeeDate').value;
-      const t = document.getElementById('coffeeTime').value;
-      if (!d || !t) return showStatus('Elige una fecha y una hora primero.');
-      const start = new Date(`${d}T${t}`);
-      const end = new Date(start.getTime() + 90 * 60000);
-      const fmt = dt => dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-      const note = (document.getElementById('coffeeNote').value.trim() || 'Café pendiente').replace(/\r?\n/g, ' ');
-      const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',`DTSTART:${fmt(start)}`,`DTEND:${fmt(end)}`,'SUMMARY:Café con Mario',`DESCRIPTION:${note}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
-      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = 'cafe-con-mario.ics'; a.click();
-      URL.revokeObjectURL(url);
-      showStatus('Archivo de calendario descargado.');
-    });
-
-    document.getElementById('sendCoffeeBtn').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
-      const data = { Fecha: coffeeDate.value, Hora: coffeeTime.value, Lugar: coffeeNote.value.trim() };
-      if (!data.Fecha || !data.Hora) return showStatus('Elige primero la fecha y la hora.');
-      btn.disabled = true;
-      showStatus('Enviando…');
-      try {
-        const res = await fetch('https://formsubmit.co/ajax/mariofernan140@gmail.com', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, _subject: '¡Rosmery quiere un café! ☕' })
+      if (customAudio.paused) {
+        customAudio.play().then(() => {
+          playBtn.textContent = 'Pausar';
+          audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · Reproduciendo...`;
+          eqBars.classList.add('playing');
+        }).catch(() => {
+          playBtn.textContent = 'Escuchar';
+          audioStatus.textContent = `No se pudo reproducir ${PLAYLIST[currentTrackIndex].src.replace('./', '')}`;
+          eqBars.classList.remove('playing');
         });
-        const json = await res.json();
-        if (String(json.success) !== 'true') throw new Error('send_failed');
-        showStatus('¡Enviado! Mario ya puede ir pensando en el café 💜');
-      } catch {
-        const body = encodeURIComponent(`Acepto el café. Fecha: ${data.Fecha}, hora: ${data.Hora}. ${data.Lugar}`);
-        showStatus(`No se pudo enviar automáticamente. <a href="mailto:mariofernan140@gmail.com?subject=Caf%C3%A9&body=${body}">Envíalo desde tu correo</a>.`);
-      } finally {
-        btn.disabled = false;
+      } else {
+        customAudio.pause();
+        playBtn.textContent = 'Escuchar';
+        audioStatus.textContent = `Pista ${currentTrackIndex + 1} de ${PLAYLIST.length} · En pausa`;
+        eqBars.classList.remove('playing');
       }
     });
 
-    document.getElementById('toggleLetterBtn').addEventListener('click', () => {
-      const open = letterBody.classList.toggle('open');
-      toggleLetterBtn.textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
+    prevTrackBtn.addEventListener('click', () => loadTrack(currentTrackIndex - 1, !customAudio.paused));
+    nextTrackBtn.addEventListener('click', () => loadTrack(currentTrackIndex + 1, !customAudio.paused));
+    customAudio.addEventListener('ended', () => loadTrack(currentTrackIndex + 1, true));
+
+    const couponReveal = document.getElementById('couponReveal');
+    const coffeeStatus = document.getElementById('coffeeStatus');
+    document.getElementById('couponBtn').addEventListener('click', () => couponReveal.classList.toggle('open'));
+
+    function buildSummary() {
+      const date = document.getElementById('coffeeDate').value || 'por definir';
+      const time = document.getElementById('coffeeTime').value || 'por definir';
+      const note = document.getElementById('coffeeNote').value.trim();
+      return `Vale de café (Para Rosmery) · Fecha: ${date} · Hora: ${time}${note ? ' · Nota: ' + note : ''}`;
+    }
+
+    document.getElementById('sendCoffeeBtn').addEventListener('click', () => {
+      const summary = buildSummary();
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(summary)}`;
+      coffeeStatus.innerHTML = `${summary} · <a href="${waUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:500;">Abrir en WhatsApp</a>`;
+      coffeeStatus.classList.add('show');
     });
 
-    const particlesBox = document.getElementById('bgParticles');
-    for (let i = 0; i < 16; i++) {
+    document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      const text = buildSummary();
+      navigator.clipboard?.writeText(text).then(() => {
+        coffeeStatus.textContent = 'Resumen copiado al portapapeles.';
+        coffeeStatus.classList.add('show');
+      }).catch(() => {
+        coffeeStatus.textContent = text;
+        coffeeStatus.classList.add('show');
+      });
+    });
+
+    document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+      const dateVal = document.getElementById('coffeeDate').value;
+      const timeVal = document.getElementById('coffeeTime').value || '16:00';
+      const [hh, mm] = timeVal.split(':').map(Number);
+      const base = dateVal ? dateVal.replace(/-/g, '') : '20261228';
+      const endHour = String((hh + 1) % 24).padStart(2, '0');
+      const start = `${base}T${String(hh).padStart(2, '0')}${String(mm).padStart(2, '0')}00`;
+      const end = `${base}T${endHour}${String(mm).padStart(2, '0')}00`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'BEGIN:VEVENT',
+        'SUMMARY:Café pendiente · Para Rosmery',
+        `DTSTART:${start}`,
+        `DTEND:${end}`,
+        `DESCRIPTION:${buildSummary()}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'cafe-rosmery.ics';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('toggleLetterBtn').addEventListener('click', () => {
+      const body = document.getElementById('letterBody');
+      const open = body.classList.toggle('open');
+      document.getElementById('toggleLetterBtn').textContent = open ? 'Cerrar epílogo' : 'Abrir epílogo';
+    });
+
+    const particles = document.getElementById('bgParticles');
+    for (let i = 0; i < 12; i++) {
       const p = document.createElement('span');
       p.className = 'particle';
-      const size = Math.random() * 5 + 3;
-      p.style.width = `${size}px`;
-      p.style.height = `${size}px`;
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${Math.random() * 12 + 12}s`;
-      p.style.animationDelay = `${Math.random() * 10}s`;
-      particlesBox.appendChild(p);
+      const size = 4 + Math.random() * 6;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = (Math.random() * 100) + '%';
+      p.style.animationDuration = (12 + Math.random() * 14) + 's';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      particles.appendChild(p);
     }
   </script>
 </body>
