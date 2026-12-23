@@ -482,11 +482,9 @@
       place-items: center;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 20;
     }
-    .bg-walk.blend-black {
-      mix-blend-mode: screen;
-    }
+   
     .bg-walk video {
       width: min(75vw, 620px);
       height: auto;
@@ -499,11 +497,11 @@
         opacity: 0;
       }
       12% {
-        opacity: 0.92;
+        opacity: 1;
       }
       78% {
         transform: translateX(0) scale(1.16);
-        opacity: 0.92;
+        opacity: 1;
       }
       100% {
         transform: translateX(-4vw) scale(1.22);
