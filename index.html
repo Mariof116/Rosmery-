@@ -1,104 +1,62 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Para Rosmery</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Young+Serif&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Young Serif',Georgia,serif;color:#35214f;background:#e6d8f7;line-height:1.7;overflow-x:hidden}
-.walker{position:fixed;bottom:0;left:0;height:70vh;pointer-events:none;z-index:0;opacity:0}
-.open .walker{animation:walk 12s linear infinite}
-@keyframes walk{
- 0%{transform:translateX(-10vw) scale(.45);opacity:0}
- 10%{opacity:1}
- 80%{opacity:1}
- 100%{transform:translateX(calc(50vw - 50%)) scale(1.25);opacity:0}}
-.walker{transform-origin:50% 100%}
-main{position:relative;z-index:1;max-width:560px;margin:auto;padding:0 18px 60px}
-section{margin-bottom:45vh}
-header{min-height:100vh;text-align:center;padding-top:9vh;margin-bottom:0}
-h1{font-size:clamp(2.6rem,12vw,4.4rem);font-weight:400;line-height:1.15}
-.hand{font-family:Caveat,cursive;font-size:1.7rem;color:#6b3fa0}
-.paper{background:rgba(255,251,255,.93);border-radius:4px 14px 14px 4px;border-left:12px solid #7b4fb3;padding:28px 22px;box-shadow:0 10px 30px #4b2a7533}
-h2{font-weight:400;font-size:1.6rem;margin-bottom:14px}
-button{font:inherit;cursor:pointer;background:#6b3fa0;color:#fff;border:0;border-radius:40px;padding:13px 24px}
-button:focus-visible,input:focus-visible{outline:3px solid #35214f;outline-offset:2px}
-.stamp{display:inline-block;border:3px double #9b2f6f;color:#9b2f6f;padding:6px 14px;transform:rotate(-4deg);margin:6px 0 18px}
-label{display:block;margin:16px 0 4px}
-input{font:inherit;width:100%;padding:10px;border:1px solid #a98bd0;border-radius:8px;background:#fff;color:#35214f}
-#cover{position:fixed;inset:0;z-index:5;background:#4d2d78;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;color:#f4ecff;padding:24px;transition:transform 1s,opacity 1s;transform-origin:left}
-#cover button{background:#f4ecff;color:#4d2d78}
-.open #cover{transform:perspective(1200px) rotateY(-100deg);opacity:0;pointer-events:none}
-#music{position:fixed;top:12px;right:12px;z-index:3;padding:8px 14px;font-size:.85rem}
-[hidden]{display:none!important}
-</style>
-</head>
-<body>
-<div id="cover">
- <h1>Para Rosmery</h1>
- <p>Un libro cortito, escrito solo para ti.</p>
- <button id="openBtn">Abrir el libro 📖</button>
-</div>
-<button id="music" hidden>Siguiente canción ♫</button>
-<img class="walker" src="rosmery-caminando.webp" alt="">
+(() => {
+  const $ = id => document.getElementById(id);
+  // Clonar un botón le quita las acciones anteriores
+  const reset = el => { const c = el.cloneNode(true); el.replaceWith(c); return c; };
 
-<main>
-<header>
- <h1>Rosmery</h1>
- <p class="hand">Mi lectora favorita 💜</p>
- <p class="hand">Baja para pasar la página ↓</p>
-</header>
+  // Lila, su color favorito
+  document.querySelector('[data-theme="lavanda"]').click();
+  document.querySelector('.palette-label').textContent = 'Empieza en lila, tu color. Cámbialo si quieres:';
 
-<section class="paper">
- <h2>Capítulo uno</h2>
- <p>Todo empezó un 15 de noviembre. Seis días después fue tu cumpleaños, y desde entonces he ido descubriendo lo bien que nos llevamos y en cuántas cosas coincidimos. Es de esas historias que uno no quiere dejar de leer.</p>
-</section>
+  // Música: tres canciones seguidas
+  const songs = ['musica.mp3', 'musica2.mp3', 'musica3.mp3'];
+  const audio = $('customAudio'), status = $('audioStatus');
+  let i = 0, fails = 0;
+  const load = n => {
+    i = n % songs.length;
+    audio.src = songs[i];
+    $('audioTrackName').firstChild.textContent = 'Canción ' + (i + 1) + ' de ' + songs.length;
+  };
+  const play = () => audio.play().then(() => {
+    $('playBtn').textContent = 'Pausar';
+    status.textContent = 'Sonando para ti';
+  }).catch(() => {});
+  audio.loop = false;
+  audio.onplaying = () => fails = 0;
+  audio.onended = () => { load(i + 1); play(); };
+  audio.onerror = () => {
+    if (++fails < songs.length) { load(i + 1); play(); }
+    else status.textContent = 'No se encontró la música';
+  };
+  const next = reset($('resetAudioBtn'));
+  next.textContent = 'Siguiente';
+  next.title = 'Siguiente canción';
+  next.onclick = () => { load(i + 1); play(); };
+  load(0);
 
-<section class="paper">
- <h2>Vale por una cita para un café ☕</h2>
- <button id="coupon" class="stamp" style="background:none">Válido por una vez</button>
- <p id="joke" class="hand" hidden>¡No, mentira! Es ilimitado 💜</p>
- <form id="form">
-  <label for="f">¿Qué día?</label><input id="f" type="date" name="Fecha" required>
-  <label for="h">¿A qué hora?</label><input id="h" type="time" name="Hora" required>
-  <p style="margin-top:20px"><button>Enviar a Mario</button></p>
-  <p id="status" role="status"></p>
- </form>
-</section>
+  // Texto del vale
+  $('couponBtn').querySelector('.serif').textContent = 'Cita para un café · válido por una sola vez';
 
-<section class="paper">
- <h2>Última página (por ahora)</h2>
- <p>Rosmery: tú que lees tantas historias, quiero que sepas que la que más me está gustando es la que empezó cuando te conocí. No tengo prisa por llegar al final. Quiero leerla despacio, con café, con canciones y contigo, subrayando cada momento bonito.</p>
- <p class="hand">Continuará… Con cariño, Mario 💜</p>
-</section>
-</main>
-
-<audio id="audio"></audio>
-<script>
-const songs=['musica.mp3','musica2.mp3','musica3.mp3'];
-let i=0,fails=0;
-const audio=document.getElementById('audio'),btn=document.getElementById('music');
-function play(n){i=n%songs.length;audio.src=songs[i];audio.play().catch(()=>{});}
-audio.onplaying=()=>fails=0;
-audio.onended=()=>play(i+1);
-audio.onerror=()=>{if(++fails<songs.length)play(i+1);};
-btn.onclick=()=>play(i+1);
-document.getElementById('openBtn').onclick=e=>{document.body.classList.add('open');btn.hidden=false;e.target.disabled=true;play(0);};
-document.getElementById('coupon').onclick=()=>document.getElementById('joke').hidden=false;
-const form=document.getElementById('form'),st=document.getElementById('status');
-form.onsubmit=async e=>{
- e.preventDefault();st.textContent='Enviando…';
- const data=Object.fromEntries(new FormData(form));
- data._subject='¡Rosmery quiere un café! ☕';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/mariofernan140@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
-  const j=await r.json();
-  if(String(j.success)!=='true')throw 0;
-  st.textContent='¡Enviado! Mario ya puede ir pensando en el café 💜';
- }catch(x){st.textContent='No se pudo enviar. Inténtalo otra vez o mándale la fecha por mensaje.';}
-};
-</script>
-</body>
-</html>
+  // Enviar la cita al correo de Mario
+  const send = reset($('sendCoffeeBtn'));
+  const say = html => { const b = $('coffeeStatus'); b.innerHTML = html; b.classList.add('show'); };
+  send.onclick = async () => {
+    const data = { Fecha: $('coffeeDate').value, Hora: $('coffeeTime').value, Lugar: $('coffeeNote').value };
+    if (!data.Fecha || !data.Hora) return say('Elige primero la fecha y la hora.');
+    send.disabled = true;
+    say('Enviando…');
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/mariofernan140@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, _subject: '¡Rosmery quiere un café! ☕' })
+      });
+      const j = await r.json();
+      if (String(j.success) !== 'true') throw 0;
+      say('¡Enviado! Mario ya puede ir pensando en el café 💜');
+    } catch (e) {
+      const body = encodeURIComponent(`Acepto el café. Fecha: ${data.Fecha}, hora: ${data.Hora}. ${data.Lugar}`);
+      say(`No se pudo enviar. <a href="mailto:mariofernan140@gmail.com?subject=Cafe&body=${body}">Envíalo desde tu correo</a>.`);
+    }
+    send.disabled = false;
+  };
+})();
